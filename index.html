@@ -2,20 +2,23 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
 <title>素栖·Suki</title>
 <style>
-  @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;500;600;700&display=swap');
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;500;600&display=swap');
 
   :root {
-    --bg: #140e0e;
-    --card: #1e1614;
-    --card-border: rgba(180, 140, 80, 0.22);
-    --gold: #c4a35a;
-    --gold-soft: #d4b87a;
-    --text: #e8d9c0;
-    --text-dim: #a89070;
-    --btn-bg: #2a1f1a;
+    --bg: #0f1419;
+    --card: #171d24;
+    --border: rgba(160, 175, 190, 0.15);
+    --accent: #8b9eb5;
+    --gold: #c9b896;
+    --text: #e2e6eb;
+    --dim: #8a96a5;
+    --bar-bg: #252d38;
+    --favor: #c17b7b;
+    --health: #7b9e8a;
   }
 
   * {
@@ -23,115 +26,155 @@
     margin: 0;
     padding: 0;
     -webkit-tap-highlight-color: transparent;
+    -webkit-touch-callout: none;
   }
 
-  html, body {
+  html {
     touch-action: manipulation;
   }
 
   body {
-    font-family: 'Noto Serif SC', 'Songti SC', 'SimSun', serif;
+    font-family: 'Noto Serif SC', 'Songti SC', serif;
     background: var(--bg);
     color: var(--text);
     min-height: 100vh;
     line-height: 1.7;
     font-size: 16px;
+    overscroll-behavior: none;
+  }
+
+  /* 彻底防止双击缩放 */
+  button, .choice-btn, .btn {
+    touch-action: manipulation;
+    user-select: none;
   }
 
   .screen {
     display: none;
     min-height: 100vh;
-    padding: 24px 18px 48px;
-    max-width: 480px;
+    padding: 20px 16px 40px;
+    max-width: 460px;
     margin: 0 auto;
   }
   .screen.active { display: block; }
 
+  /* 标题 */
   #title-screen {
     text-align: center;
-    padding-top: 18vh;
-    background: radial-gradient(ellipse at top, #1f1512 0%, #140e0e 70%);
+    padding-top: 16vh;
   }
   .title-main {
-    font-size: 2.4rem;
-    font-weight: 600;
-    color: var(--gold-soft);
-    letter-spacing: 0.18em;
+    font-size: 2.3rem;
+    font-weight: 500;
+    color: var(--gold);
+    letter-spacing: 0.2em;
   }
   .title-sub {
-    margin-top: 6px;
-    font-size: 0.8rem;
-    color: var(--text-dim);
-    letter-spacing: 0.35em;
+    margin-top: 8px;
+    font-size: 0.75rem;
+    color: var(--dim);
+    letter-spacing: 0.4em;
   }
   .title-desc {
-    margin: 36px 12px 48px;
-    color: var(--text-dim);
-    font-size: 0.92rem;
-    line-height: 1.9;
+    margin: 32px 10px 44px;
+    color: var(--dim);
+    font-size: 0.9rem;
+    line-height: 1.95;
   }
 
   .btn {
     display: block;
     width: 100%;
-    padding: 15px 20px;
-    margin: 12px 0;
-    border: 1px solid rgba(196, 163, 90, 0.45);
-    background: var(--btn-bg);
-    color: var(--gold-soft);
+    padding: 14px 18px;
+    margin: 10px 0;
+    border: 1px solid rgba(201, 184, 150, 0.35);
+    background: #1c232c;
+    color: var(--gold);
     font-family: inherit;
-    font-size: 1rem;
-    border-radius: 8px;
+    font-size: 0.98rem;
+    border-radius: 10px;
     cursor: pointer;
   }
-  .btn:active { background: #352820; }
+  .btn:active { background: #252e3a; }
   .btn.primary {
-    background: linear-gradient(180deg, #3d2a22, #2a1c16);
-    border-color: var(--gold);
-    font-weight: 500;
+    background: linear-gradient(180deg, #2a3440, #1c252f);
+    border-color: rgba(201, 184, 150, 0.55);
   }
   .btn.small {
     display: inline-block;
     width: auto;
-    padding: 9px 18px;
-    font-size: 0.88rem;
-    margin: 6px 4px;
+    padding: 8px 16px;
+    font-size: 0.85rem;
+    margin: 5px 3px;
   }
 
   .card {
     background: var(--card);
-    border: 1px solid var(--card-border);
+    border: 1px solid var(--border);
     border-radius: 12px;
-    padding: 18px 16px;
-    margin: 14px 0;
+    padding: 16px;
+    margin: 12px 0;
   }
   .card h3 {
     color: var(--gold);
-    font-size: 1.05rem;
+    font-size: 1rem;
     font-weight: 500;
-    margin-bottom: 8px;
+    margin-bottom: 6px;
   }
 
+  /* ===== 状态栏（视觉化） ===== */
   #status-bar {
     position: sticky;
     top: 0;
-    z-index: 40;
-    background: rgba(20, 14, 14, 0.92);
-    backdrop-filter: blur(8px);
-    border-bottom: 1px solid var(--card-border);
-    padding: 11px 14px;
-    font-size: 0.8rem;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px 14px;
-    color: var(--text-dim);
+    z-index: 50;
+    background: rgba(15, 20, 25, 0.94);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+    padding: 10px 12px 12px;
   }
-  #status-bar .val { color: var(--gold-soft); }
+  .status-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+    font-size: 0.8rem;
+    color: var(--dim);
+  }
+  .status-row .highlight {
+    color: var(--gold);
+    font-weight: 500;
+  }
+  .bar-group {
+    display: flex;
+    gap: 10px;
+  }
+  .bar-item {
+    flex: 1;
+  }
+  .bar-label {
+    font-size: 0.7rem;
+    color: var(--dim);
+    margin-bottom: 3px;
+    display: flex;
+    justify-content: space-between;
+  }
+  .bar-track {
+    height: 5px;
+    background: var(--bar-bg);
+    border-radius: 3px;
+    overflow: hidden;
+  }
+  .bar-fill {
+    height: 100%;
+    border-radius: 3px;
+    transition: width 0.35s ease;
+  }
+  .bar-favor { background: linear-gradient(90deg, #a66, var(--favor)); }
+  .bar-health { background: linear-gradient(90deg, #5a8, var(--health)); }
 
   .story {
-    font-size: 0.98rem;
+    font-size: 0.96rem;
     line-height: 1.9;
-    color: var(--text);
     white-space: pre-wrap;
   }
 
@@ -139,69 +182,68 @@
     display: block;
     width: 100%;
     text-align: left;
-    padding: 13px 16px;
-    margin: 9px 0;
-    background: rgba(42, 31, 26, 0.7);
-    border: 1px solid rgba(196, 163, 90, 0.28);
-    border-radius: 8px;
+    padding: 12px 14px;
+    margin: 8px 0;
+    background: rgba(28, 35, 44, 0.8);
+    border: 1px solid rgba(160, 175, 190, 0.18);
+    border-radius: 9px;
     color: var(--text);
     font-family: inherit;
-    font-size: 0.94rem;
+    font-size: 0.93rem;
     cursor: pointer;
     line-height: 1.5;
   }
   .choice-btn:active {
-    border-color: var(--gold);
-    background: rgba(55, 40, 32, 0.85);
+    border-color: rgba(201, 184, 150, 0.45);
+    background: #252e3a;
   }
 
   .attr-row {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 12px 0;
-    border-bottom: 1px solid rgba(180, 140, 80, 0.1);
+    padding: 11px 0;
+    border-bottom: 1px solid rgba(160, 175, 190, 0.08);
   }
   .attr-row:last-child { border-bottom: none; }
-  .attr-name { flex: 1; font-size: 0.95rem; }
-  .attr-tip { font-size: 0.78rem; color: var(--text-dim); margin-top: 2px; }
+  .attr-name { flex: 1; font-size: 0.94rem; }
+  .attr-tip { font-size: 0.75rem; color: var(--dim); margin-top: 2px; }
   .attr-ctrl {
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: 10px;
   }
   .attr-val {
-    min-width: 26px;
+    min-width: 24px;
     text-align: center;
-    color: var(--gold-soft);
+    color: var(--gold);
     font-weight: 600;
-    font-size: 1.05rem;
   }
   .points-left {
     text-align: center;
-    font-size: 1rem;
     color: var(--gold);
-    margin: 8px 0 18px;
+    margin: 6px 0 16px;
+    font-size: 0.95rem;
   }
 
   .ending-title {
-    font-size: 1.55rem;
-    color: var(--gold-soft);
+    font-size: 1.5rem;
+    color: var(--gold);
     text-align: center;
-    margin: 18px 0 6px;
+    margin: 16px 0 4px;
     font-weight: 500;
   }
   .ending-rank {
     text-align: center;
-    color: var(--text-dim);
-    font-size: 0.9rem;
-    margin-bottom: 22px;
+    color: var(--dim);
+    font-size: 0.88rem;
+    margin-bottom: 20px;
   }
 
   .center { text-align: center; }
-  .mt { margin-top: 22px; }
-  .small { font-size: 0.82rem; color: var(--text-dim); }
-  .hint { font-size: 0.85rem; color: var(--text-dim); margin-bottom: 16px; text-align: center; }
+  .mt { margin-top: 20px; }
+  .small { font-size: 0.8rem; color: var(--dim); }
+  .hint { font-size: 0.84rem; color: var(--dim); margin-bottom: 14px; text-align: center; }
 </style>
 </head>
 <body>
@@ -226,8 +268,8 @@
 
 <div id="attr-screen" class="screen">
   <h2 style="color:var(--gold);text-align:center;margin-bottom:6px;font-weight:500">微调资质</h2>
-  <p class="hint">出身已经决定了基础能力，你还可以微调 <span id="adjust-points">6</span> 点</p>
-  <div class="points-left">剩余可调点数：<span id="points-left">6</span></div>
+  <p class="hint">出身已经决定了基础能力，你还可以微调 6 点</p>
+  <div class="points-left">剩余可调：<span id="points-left">6</span></div>
   <div class="card" id="attr-list"></div>
   <button class="btn primary" onclick="confirmAttributes()">就这样吧</button>
   <button class="btn" onclick="showScreen('identity-screen')">返回</button>
@@ -235,10 +277,10 @@
 
 <div id="game-screen" class="screen">
   <div id="status-bar"></div>
-  <div class="card" style="margin-top:14px">
-    <div id="year-label" style="color:var(--gold);font-size:0.88rem;margin-bottom:10px"></div>
+  <div class="card" style="margin-top:12px">
+    <div id="year-label" style="color:var(--gold);font-size:0.86rem;margin-bottom:10px"></div>
     <div class="story" id="story-text"></div>
-    <div id="choices-area" style="margin-top:18px"></div>
+    <div id="choices-area" style="margin-top:16px"></div>
   </div>
   <div class="center mt">
     <button class="btn small" onclick="saveGame()">存档</button>
@@ -297,13 +339,24 @@ function showScreen(id) {
 
 function updateStatus() {
   const s = state;
+  const favorPct = Math.min(100, Math.max(0, (s.favor + 20) / 80 * 100));
+  const healthPct = Math.min(100, Math.max(0, s.health));
   document.getElementById('status-bar').innerHTML = `
-    <span>第 <span class="val">${s.year}</span> 年</span>
-    <span><span class="val">${s.age}</span> 岁</span>
-    <span><span class="val">${s.rank}</span></span>
-    <span>银 <span class="val">${s.gold}</span></span>
-    <span>恩宠 <span class="val">${s.favor}</span></span>
-    <span>体 <span class="val">${s.health}</span></span>
+    <div class="status-row">
+      <span>第 <span class="highlight">${s.year}</span> 年 · <span class="highlight">${s.age}</span> 岁</span>
+      <span><span class="highlight">${s.rank}</span></span>
+      <span>银两 <span class="highlight">${s.gold}</span></span>
+    </div>
+    <div class="bar-group">
+      <div class="bar-item">
+        <div class="bar-label"><span>恩宠</span><span>${s.favor}</span></div>
+        <div class="bar-track"><div class="bar-fill bar-favor" style="width:${favorPct}%"></div></div>
+      </div>
+      <div class="bar-item">
+        <div class="bar-label"><span>健康</span><span>${s.health}</span></div>
+        <div class="bar-track"><div class="bar-fill bar-health" style="width:${healthPct}%"></div></div>
+      </div>
+    </div>
   `;
 }
 
@@ -341,7 +394,7 @@ function renderAttributes() {
       <div class="attr-row">
         <div class="attr-name">
           ${a.key}
-          <div class="attr-tip">${a.tip} · 出身基础 ${base}</div>
+          <div class="attr-tip">${a.tip} · 出身 ${base}</div>
         </div>
         <div class="attr-ctrl">
           <button class="btn small" onclick="changeAttr('${a.key}',-1)" ${cur <= base ? 'disabled' : ''}>−</button>
