@@ -5,267 +5,247 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>素栖·Suki</title>
 <style>
-  @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&display=swap');
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;500;600;700&display=swap');
 
   :root {
-    --bg: #1a0f0f;
-    --card: #2a1515;
-    --gold: #c9a227;
-    --gold-light: #e8d48b;
-    --red: #8b1a1a;
-    --text: #f5e6c8;
-    --muted: #a89070;
-    --danger: #c44;
+    --bg: #140e0e;
+    --card: #1e1614;
+    --card-border: rgba(180, 140, 80, 0.22);
+    --gold: #c4a35a;
+    --gold-soft: #d4b87a;
+    --text: #e8d9c0;
+    --text-dim: #a89070;
+    --btn-bg: #2a1f1a;
   }
 
-  * { box-sizing: border-box; margin: 0; padding: 0; }
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html, body {
+    touch-action: manipulation;
+  }
 
   body {
-    font-family: 'Noto Serif SC', 'Songti SC', serif;
+    font-family: 'Noto Serif SC', 'Songti SC', 'SimSun', serif;
     background: var(--bg);
     color: var(--text);
     min-height: 100vh;
-    line-height: 1.6;
-    overflow-x: hidden;
+    line-height: 1.7;
+    font-size: 16px;
   }
 
   .screen {
     display: none;
     min-height: 100vh;
-    padding: 20px 16px 40px;
-    max-width: 520px;
+    padding: 24px 18px 48px;
+    max-width: 480px;
     margin: 0 auto;
   }
   .screen.active { display: block; }
 
-  /* Title */
   #title-screen {
     text-align: center;
-    padding-top: 12vh;
-    background: linear-gradient(180deg, #1a0f0f 0%, #2a1515 60%, #1a0f0f 100%);
+    padding-top: 18vh;
+    background: radial-gradient(ellipse at top, #1f1512 0%, #140e0e 70%);
   }
   .title-main {
-    font-size: 2.6rem;
-    font-weight: 700;
-    color: var(--gold-light);
-    letter-spacing: 0.15em;
-    text-shadow: 0 0 20px rgba(201,162,39,0.3);
+    font-size: 2.4rem;
+    font-weight: 600;
+    color: var(--gold-soft);
+    letter-spacing: 0.18em;
   }
   .title-sub {
-    font-size: 0.95rem;
-    color: var(--muted);
-    margin-top: 8px;
-    letter-spacing: 0.3em;
+    margin-top: 6px;
+    font-size: 0.8rem;
+    color: var(--text-dim);
+    letter-spacing: 0.35em;
   }
   .title-desc {
-    margin: 40px 20px 50px;
-    color: var(--muted);
-    font-size: 0.9rem;
-    line-height: 1.8;
+    margin: 36px 12px 48px;
+    color: var(--text-dim);
+    font-size: 0.92rem;
+    line-height: 1.9;
   }
 
-  /* Buttons */
   .btn {
     display: block;
     width: 100%;
-    padding: 14px 20px;
-    margin: 10px 0;
-    border: 1px solid var(--gold);
-    background: linear-gradient(180deg, #3a2020, #2a1515);
-    color: var(--gold-light);
+    padding: 15px 20px;
+    margin: 12px 0;
+    border: 1px solid rgba(196, 163, 90, 0.45);
+    background: var(--btn-bg);
+    color: var(--gold-soft);
     font-family: inherit;
     font-size: 1rem;
-    border-radius: 6px;
+    border-radius: 8px;
     cursor: pointer;
-    transition: all 0.2s;
   }
-  .btn:hover, .btn:active {
-    background: linear-gradient(180deg, #4a2a2a, #3a2020);
-    box-shadow: 0 0 12px rgba(201,162,39,0.25);
-  }
+  .btn:active { background: #352820; }
   .btn.primary {
-    background: linear-gradient(180deg, #5a3030, #3a1818);
-    border-color: var(--gold-light);
-    font-weight: 600;
+    background: linear-gradient(180deg, #3d2a22, #2a1c16);
+    border-color: var(--gold);
+    font-weight: 500;
   }
   .btn.small {
     display: inline-block;
     width: auto;
-    padding: 8px 16px;
-    font-size: 0.85rem;
-    margin: 4px;
-  }
-  .btn:disabled {
-    opacity: 0.4;
-    cursor: not-allowed;
+    padding: 9px 18px;
+    font-size: 0.88rem;
+    margin: 6px 4px;
   }
 
-  /* Cards */
   .card {
     background: var(--card);
-    border: 1px solid rgba(201,162,39,0.25);
-    border-radius: 10px;
-    padding: 18px;
-    margin: 16px 0;
+    border: 1px solid var(--card-border);
+    border-radius: 12px;
+    padding: 18px 16px;
+    margin: 14px 0;
   }
   .card h3 {
     color: var(--gold);
     font-size: 1.05rem;
-    margin-bottom: 10px;
-    border-bottom: 1px solid rgba(201,162,39,0.2);
-    padding-bottom: 6px;
+    font-weight: 500;
+    margin-bottom: 8px;
   }
 
-  /* Status bar */
   #status-bar {
     position: sticky;
     top: 0;
-    background: rgba(26,15,15,0.95);
-    border-bottom: 1px solid rgba(201,162,39,0.3);
-    padding: 10px 12px;
-    z-index: 50;
-    font-size: 0.82rem;
+    z-index: 40;
+    background: rgba(20, 14, 14, 0.92);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--card-border);
+    padding: 11px 14px;
+    font-size: 0.8rem;
     display: flex;
     flex-wrap: wrap;
-    gap: 8px 14px;
-    color: var(--muted);
+    gap: 6px 14px;
+    color: var(--text-dim);
   }
-  #status-bar span { white-space: nowrap; }
-  #status-bar .val { color: var(--gold-light); }
+  #status-bar .val { color: var(--gold-soft); }
 
-  /* Story text */
   .story {
     font-size: 0.98rem;
-    line-height: 1.85;
-    margin: 16px 0;
+    line-height: 1.9;
+    color: var(--text);
     white-space: pre-wrap;
   }
-  .story .highlight { color: var(--gold-light); }
 
-  /* Choices */
-  .choices { margin-top: 20px; }
   .choice-btn {
+    display: block;
+    width: 100%;
     text-align: left;
-    padding: 12px 16px;
-    margin: 8px 0;
-    background: rgba(60,30,30,0.6);
-    border: 1px solid rgba(201,162,39,0.35);
-    border-radius: 6px;
+    padding: 13px 16px;
+    margin: 9px 0;
+    background: rgba(42, 31, 26, 0.7);
+    border: 1px solid rgba(196, 163, 90, 0.28);
+    border-radius: 8px;
     color: var(--text);
     font-family: inherit;
-    font-size: 0.92rem;
+    font-size: 0.94rem;
     cursor: pointer;
-    transition: all 0.15s;
-    width: 100%;
+    line-height: 1.5;
   }
-  .choice-btn:hover {
+  .choice-btn:active {
     border-color: var(--gold);
-    background: rgba(80,40,40,0.7);
+    background: rgba(55, 40, 32, 0.85);
   }
 
-  /* Attribute allocation */
   .attr-row {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 10px 0;
-    border-bottom: 1px solid rgba(201,162,39,0.12);
+    padding: 12px 0;
+    border-bottom: 1px solid rgba(180, 140, 80, 0.1);
   }
-  .attr-name { flex: 1; }
+  .attr-row:last-child { border-bottom: none; }
+  .attr-name { flex: 1; font-size: 0.95rem; }
+  .attr-tip { font-size: 0.78rem; color: var(--text-dim); margin-top: 2px; }
   .attr-ctrl {
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 12px;
   }
   .attr-val {
-    min-width: 28px;
+    min-width: 26px;
     text-align: center;
-    color: var(--gold-light);
+    color: var(--gold-soft);
     font-weight: 600;
+    font-size: 1.05rem;
   }
   .points-left {
     text-align: center;
-    font-size: 1.1rem;
+    font-size: 1rem;
     color: var(--gold);
-    margin: 12px 0 20px;
+    margin: 8px 0 18px;
   }
 
-  /* Ending */
   .ending-title {
-    font-size: 1.6rem;
-    color: var(--gold-light);
+    font-size: 1.55rem;
+    color: var(--gold-soft);
     text-align: center;
-    margin: 20px 0 8px;
+    margin: 18px 0 6px;
+    font-weight: 500;
   }
   .ending-rank {
     text-align: center;
-    color: var(--muted);
-    margin-bottom: 20px;
+    color: var(--text-dim);
+    font-size: 0.9rem;
+    margin-bottom: 22px;
   }
 
-  /* Misc */
-  .hidden { display: none !important; }
   .center { text-align: center; }
-  .mt { margin-top: 20px; }
-  .small-text { font-size: 0.82rem; color: var(--muted); }
-  .tag {
-    display: inline-block;
-    padding: 2px 8px;
-    background: rgba(201,162,39,0.15);
-    border-radius: 4px;
-    font-size: 0.78rem;
-    color: var(--gold);
-    margin-right: 4px;
-  }
+  .mt { margin-top: 22px; }
+  .small { font-size: 0.82rem; color: var(--text-dim); }
+  .hint { font-size: 0.85rem; color: var(--text-dim); margin-bottom: 16px; text-align: center; }
 </style>
 </head>
 <body>
 
-<!-- ========== TITLE ========== -->
 <div id="title-screen" class="screen active">
   <div class="title-main">素栖·Suki</div>
-  <div class="title-sub">S U K I · P A L A C E</div>
+  <div class="title-sub">S U K I</div>
   <div class="title-desc">
-    架空朝代 · 后宫权谋与人生抉择<br>
-    从宫外起步，以不同身份与路径入宫<br>
-    没有绝对正确的选项，只有不同的人生
+    架空的朝代，后宫的日子。<br>
+    你从宫外走进来，用自己的方式活下去。<br>
+    没有标准答案，只有不同的结局。
   </div>
-  <button class="btn primary" onclick="startNewGame()">开始新的人生</button>
-  <button class="btn" onclick="loadGame()" id="load-btn" style="display:none">继续存档</button>
-  <div class="small-text mt" style="margin-top:40px">第一版 · 可玩框架 + 前期内容</div>
+  <button class="btn primary" onclick="startNewGame()">开始</button>
+  <button class="btn" id="load-btn" style="display:none" onclick="loadGame()">继续上次</button>
 </div>
 
-<!-- ========== IDENTITY ========== -->
 <div id="identity-screen" class="screen">
-  <h2 style="color:var(--gold);text-align:center;margin-bottom:8px">选择出身</h2>
-  <p class="small-text center" style="margin-bottom:20px">不同出身会带来不同的初始资源、入宫契机与早期事件</p>
+  <h2 style="color:var(--gold);text-align:center;margin-bottom:6px;font-weight:500">你的出身</h2>
+  <p class="hint">不同出身会带来不同的起点和入宫契机</p>
   <div id="identity-list"></div>
 </div>
 
-<!-- ========== ATTRIBUTES ========== -->
 <div id="attr-screen" class="screen">
-  <h2 style="color:var(--gold);text-align:center;margin-bottom:8px">分配资质</h2>
-  <div class="points-left">剩余点数：<span id="points-left">24</span></div>
+  <h2 style="color:var(--gold);text-align:center;margin-bottom:6px;font-weight:500">微调资质</h2>
+  <p class="hint">出身已经决定了基础能力，你还可以微调 <span id="adjust-points">6</span> 点</p>
+  <div class="points-left">剩余可调点数：<span id="points-left">6</span></div>
   <div class="card" id="attr-list"></div>
-  <button class="btn primary" onclick="confirmAttributes()">确认，开始人生</button>
+  <button class="btn primary" onclick="confirmAttributes()">就这样吧</button>
   <button class="btn" onclick="showScreen('identity-screen')">返回</button>
 </div>
 
-<!-- ========== GAME ========== -->
 <div id="game-screen" class="screen">
   <div id="status-bar"></div>
-  <div class="card">
-    <div id="year-label" style="color:var(--gold);font-size:0.9rem;margin-bottom:6px"></div>
+  <div class="card" style="margin-top:14px">
+    <div id="year-label" style="color:var(--gold);font-size:0.88rem;margin-bottom:10px"></div>
     <div class="story" id="story-text"></div>
-    <div class="choices" id="choices-area"></div>
+    <div id="choices-area" style="margin-top:18px"></div>
   </div>
   <div class="center mt">
     <button class="btn small" onclick="saveGame()">存档</button>
-    <button class="btn small" onclick="if(confirm('确定返回标题？未存档进度将丢失')) showScreen('title-screen')">返回标题</button>
+    <button class="btn small" onclick="if(confirm('确定回标题吗？没存档的进度会丢')) showScreen('title-screen')">回标题</button>
   </div>
 </div>
 
-<!-- ========== ENDING ========== -->
 <div id="ending-screen" class="screen">
   <div class="ending-title" id="ending-title"></div>
   <div class="ending-rank" id="ending-rank"></div>
@@ -273,605 +253,375 @@
     <div class="story" id="ending-text"></div>
   </div>
   <div class="card">
-    <h3>此生回顾</h3>
-    <div id="ending-stats" class="small-text"></div>
+    <h3>此生概览</h3>
+    <div id="ending-stats" class="small"></div>
   </div>
-  <button class="btn primary" onclick="showScreen('title-screen')">再活一次</button>
+  <button class="btn primary" onclick="showScreen('title-screen')">再来一次</button>
 </div>
 
 <script>
-// ===================== DATA =====================
 const IDENTITIES = [
-  { id: 'minnu', name: '民女', desc: '出身低微，父母皆为普通百姓。入宫之路最艰难，却也最不易被人注意。', mods: { 美貌:0, 心计:1, 才学:0, 胆识:1, 体质:1, 气场:0 }, gold: 5 },
-  { id: 'shang', name: '商贾之女', desc: '家中经营买卖，见过市井人情。银钱与人脉稍有基础，却常被人轻视出身。', mods: { 美貌:0, 心计:1, 才学:1, 胆识:0, 体质:0, 气场:0 }, gold: 40 },
-  { id: 'guan', name: '没落官宦之女', desc: '祖上曾为官，如今家道中落。有一定教养，也背负着过往的目光。', mods: { 美貌:0, 心计:0, 才学:2, 胆识:0, 体质:0, 气场:1 }, gold: 20 },
-  { id: 'wu', name: '武将之女', desc: '自小在军营边长大，性子爽利，胆识过人，却在后宫规矩中显得格格不入。', mods: { 美貌:0, 心计:0, 才学:0, 胆识:2, 体质:1, 气场:1 }, gold: 15 },
-  { id: 'geji', name: '歌妓之女', desc: '在风月场边缘长大，懂音律与人心，却也更早见识人性凉薄。', mods: { 美貌:1, 心计:1, 才学:1, 胆识:0, 体质:0, 气场:0 }, gold: 10 }
+  { id: 'minnu', name: '民女', desc: '家里没什么背景，父母都是普通人。进宫最难，也最不起眼。', base: { 美貌: 3, 心计: 3, 才学: 2, 胆识: 3, 体质: 4, 气场: 2 }, gold: 8 },
+  { id: 'shang', name: '商贾之女', desc: '家里做点买卖，见过些市井人情。银钱比别人宽裕一点，但常被人看轻出身。', base: { 美貌: 3, 心计: 4, 才学: 3, 胆识: 2, 体质: 3, 气场: 2 }, gold: 45 },
+  { id: 'guan', name: '没落官宦之女', desc: '祖上做过官，如今家道中落。有点教养，也背着过去的影子。', base: { 美貌: 3, 心计: 3, 才学: 5, 胆识: 2, 体质: 2, 气场: 3 }, gold: 22 },
+  { id: 'wu', name: '武将之女', desc: '从小在军营边上长大，性子直，胆子大，进了后宫反而显得格格不入。', base: { 美貌: 2, 心计: 2, 才学: 2, 胆识: 5, 体质: 4, 气场: 3 }, gold: 18 },
+  { id: 'geji', name: '歌妓之女', desc: '在风月场边缘长大，懂点音律，也更早看清人的嘴脸。', base: { 美貌: 4, 心计: 4, 才学: 3, 胆识: 2, 体质: 2, 气场: 2 }, gold: 12 }
 ];
 
 const ATTRS = [
-  { key: '美貌', tip: '影响得宠速度与部分人际' },
-  { key: '心计', tip: '影响算计成功率与信息获取' },
-  { key: '才学', tip: '影响才艺、教养相关事件' },
-  { key: '胆识', tip: '影响敢赌、敢撕破脸的选项' },
-  { key: '体质', tip: '影响健康、怀孕与熬夜消耗' },
-  { key: '气场', tip: '影响震慑力与后宫话语权' }
+  { key: '美貌', tip: '影响被注意到的机会' },
+  { key: '心计', tip: '影响算计与信息判断' },
+  { key: '才学', tip: '影响才艺和谈吐相关' },
+  { key: '胆识', tip: '影响敢不敢赌、敢不敢硬刚' },
+  { key: '体质', tip: '影响身体扛不扛得住' },
+  { key: '气场', tip: '影响压人和话语权' }
 ];
 
-// ===================== STATE =====================
 let state = null;
+const ADJUST_POINTS = 6;
 
 function defaultState() {
   return {
-    year: 1,
-    age: 16,
-    identity: null,
-    attrs: { 美貌:1, 心计:1, 才学:1, 胆识:1, 体质:1, 气场:1 },
-    gold: 0,
-    favor: 0,          // 皇帝恩宠
-    rank: '宫外',
-    health: 100,
-    flags: {},
-    relations: {
-      emperor: 0,
-      empress: 0,
-      sisterA: 0,      // 某姐妹
-      guard: 0,        // 侍卫线
-      eunuch: 0
-    },
-    history: [],
-    phase: 'outside'   // outside | early | mid | late
+    year: 1, age: 16, identity: null, attrs: {}, gold: 0, favor: 0, rank: '宫外', health: 100,
+    flags: {}, relations: { emperor: 0, empress: 0, sisterA: 0, guard: 0, eunuch: 0 }, phase: 'outside'
   };
 }
 
-// ===================== UI HELPERS =====================
 function showScreen(id) {
   document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
   document.getElementById(id).classList.add('active');
   if (id === 'title-screen') {
-    const has = localStorage.getItem('suki_save');
-    document.getElementById('load-btn').style.display = has ? 'block' : 'none';
+    document.getElementById('load-btn').style.display = localStorage.getItem('suki_save') ? 'block' : 'none';
   }
 }
 
 function updateStatus() {
   const s = state;
-  const bar = document.getElementById('status-bar');
-  bar.innerHTML = `
+  document.getElementById('status-bar').innerHTML = `
     <span>第 <span class="val">${s.year}</span> 年</span>
-    <span>年龄 <span class="val">${s.age}</span></span>
-    <span>身份 <span class="val">${s.rank}</span></span>
-    <span>银两 <span class="val">${s.gold}</span></span>
+    <span><span class="val">${s.age}</span> 岁</span>
+    <span><span class="val">${s.rank}</span></span>
+    <span>银 <span class="val">${s.gold}</span></span>
     <span>恩宠 <span class="val">${s.favor}</span></span>
-    <span>健康 <span class="val">${s.health}</span></span>
+    <span>体 <span class="val">${s.health}</span></span>
   `;
 }
 
-// ===================== START FLOW =====================
 function startNewGame() {
   state = defaultState();
-  renderIdentities();
-  showScreen('identity-screen');
-}
-
-function renderIdentities() {
-  const list = document.getElementById('identity-list');
-  list.innerHTML = IDENTITIES.map(id => `
+  document.getElementById('identity-list').innerHTML = IDENTITIES.map(id => `
     <div class="card" style="cursor:pointer" onclick="selectIdentity('${id.id}')">
       <h3>${id.name}</h3>
-      <p class="small-text">${id.desc}</p>
+      <p class="small">${id.desc}</p>
     </div>
   `).join('');
+  showScreen('identity-screen');
 }
 
 function selectIdentity(id) {
   const ident = IDENTITIES.find(i => i.id === id);
   state.identity = ident;
   state.gold = ident.gold;
-  // apply mods on top of base 1
-  for (const [k,v] of Object.entries(ident.mods)) {
-    state.attrs[k] = 1 + v;
-  }
+  state.attrs = { ...ident.base };
   renderAttributes();
   showScreen('attr-screen');
 }
 
 function renderAttributes() {
-  const list = document.getElementById('attr-list');
-  let used = 0;
-  ATTRS.forEach(a => used += state.attrs[a.key]);
-  // base already has 6 points (1 each), total available 24, so remaining = 24 - used
-  const remaining = 24 - used;
-  document.getElementById('points-left').textContent = remaining;
+  const baseSum = Object.values(state.identity.base).reduce((a,b) => a+b, 0);
+  const currentSum = Object.values(state.attrs).reduce((a,b) => a+b, 0);
+  const used = currentSum - baseSum;
+  const left = ADJUST_POINTS - used;
+  document.getElementById('points-left').textContent = left;
 
-  list.innerHTML = ATTRS.map(a => `
-    <div class="attr-row">
-      <div class="attr-name">
-        <strong>${a.key}</strong>
-        <div class="small-text">${a.tip}</div>
+  document.getElementById('attr-list').innerHTML = ATTRS.map(a => {
+    const base = state.identity.base[a.key];
+    const cur = state.attrs[a.key];
+    return `
+      <div class="attr-row">
+        <div class="attr-name">
+          ${a.key}
+          <div class="attr-tip">${a.tip} · 出身基础 ${base}</div>
+        </div>
+        <div class="attr-ctrl">
+          <button class="btn small" onclick="changeAttr('${a.key}',-1)" ${cur <= base ? 'disabled' : ''}>−</button>
+          <span class="attr-val">${cur}</span>
+          <button class="btn small" onclick="changeAttr('${a.key}',1)" ${left <= 0 ? 'disabled' : ''}>＋</button>
+        </div>
       </div>
-      <div class="attr-ctrl">
-        <button class="btn small" onclick="changeAttr('${a.key}',-1)">−</button>
-        <span class="attr-val">${state.attrs[a.key]}</span>
-        <button class="btn small" onclick="changeAttr('${a.key}',1)">＋</button>
-      </div>
-    </div>
-  `).join('');
+    `;
+  }).join('');
 }
 
 function changeAttr(key, delta) {
-  let used = 0;
-  ATTRS.forEach(a => used += state.attrs[a.key]);
-  const remaining = 24 - used;
-  if (delta > 0 && remaining <= 0) return;
-  if (delta < 0 && state.attrs[key] <= 1) return;
+  const base = state.identity.base[key];
+  const baseSum = Object.values(state.identity.base).reduce((a,b) => a+b, 0);
+  const currentSum = Object.values(state.attrs).reduce((a,b) => a+b, 0);
+  const used = currentSum - baseSum;
+  if (delta > 0 && used >= ADJUST_POINTS) return;
+  if (delta < 0 && state.attrs[key] <= base) return;
   state.attrs[key] += delta;
   renderAttributes();
 }
 
 function confirmAttributes() {
-  let used = 0;
-  ATTRS.forEach(a => used += state.attrs[a.key]);
-  if (used < 24) {
-    if (!confirm(`还剩 ${24-used} 点未分配，确定继续？`)) return;
-  }
   state.phase = 'outside';
-  startStory();
+  showScreen('game-screen');
+  playEvent('outside_start');
 }
 
-// ===================== STORY ENGINE =====================
 const EVENTS = {
-  // ----- 宫外开局 -----
   outside_start: {
-    text: (s) => {
-      const name = s.identity.name;
-      return `你出生在一个普通却并不平静的年头。\n\n作为${name}，你在十六岁这年，第一次真正感受到命运的重量。\n\n京城的风声传来——今年要选秀。有人说是机会，有人说是火坑。`;
-    },
+    text: (s) => `你今年十六岁，是${s.identity.name}。\n\n京里开始传选秀的风声。有人当回事，有人只当笑话听。你呢？`,
     choices: (s) => [
-      { text: '主动报名选秀，搏一搏前途', next: 'enter_select', cond: () => true },
-      { text: '安分过自己的日子，不想沾染皇权', next: 'outside_refuse', cond: () => true },
-      { text: '打听消息，看看有没有别的路子', next: 'outside_inquire', cond: () => s.attrs.心计 >= 3 || s.attrs.才学 >= 3 }
+      { text: '主动去报名，搏一把', next: 'enter_select' },
+      { text: '不想掺和，该干嘛干嘛', next: 'outside_refuse' },
+      { text: '先打听清楚再决定', next: 'outside_inquire', cond: () => s.attrs.心计 >= 4 || s.attrs.才学 >= 4 }
     ]
   },
   outside_refuse: {
-    text: () => `你拒绝了选秀的念头。日子本可平淡下去。\n\n可命运并不总是给人选择。\n\n半年后，一场突如其来的变故把你卷进了漩涡——或者是你被某人盯上了。`,
+    text: () => `你没去凑那个热闹。\n\n日子过了半年，变故还是找上门来——有人盯上了你，或者家里出了点事。总之，宫门朝你打开了，不是你自己推的。`,
     choices: () => [
-      { text: '接受现实，被带入宫中', next: 'enter_forced' },
-      { text: '挣扎反抗，试图逃脱', next: 'escape_attempt' }
+      { text: '认了，被带进去', next: 'enter_forced' },
+      { text: '挣扎一下，看能不能跑掉', next: 'escape_attempt' }
     ]
   },
   outside_inquire: {
-    text: () => `你动用了能用的关系和眼线。\n\n有人告诉你，除了正规选秀，还有「进贡」「赎身入宫」「某人举荐」等路子，每一条都有代价。`,
+    text: () => `你托人问了问。\n\n正规选秀是一条路，也有人走「举荐」或者别的门道。每条路都有代价，只是有的现在付，有的以后付。`,
     choices: () => [
-      { text: '走正规选秀，至少名正言顺', next: 'enter_select' },
-      { text: '接受某位官员的「举荐」，代价不明', next: 'enter_recommend' },
-      { text: '还是算了，继续观望', next: 'outside_refuse' }
+      { text: '走正规选秀', next: 'enter_select' },
+      { text: '接受某位官员的举荐', next: 'enter_recommend' },
+      { text: '还是算了', next: 'outside_refuse' }
     ]
   },
   enter_select: {
-    text: (s) => `你被选入宫中。\n\n入宫那日大雪初霁，红墙内外一片素白。你被编入低阶宫女之列，开始了真正的深宫生活。\n\n（初始身份：宫女）`,
+    text: () => `你被选进了宫。\n\n入宫那天刚下过雪，红墙看起来比想象中更安静。你被分到最低的一档，从宫女做起。`,
     effect: (s) => { s.rank = '宫女'; s.phase = 'early'; s.year = 1; s.age = 16; },
-    choices: () => [{ text: '开始宫中岁月', next: 'year1' }]
+    choices: () => [{ text: '开始吧', next: 'year1' }]
   },
   enter_forced: {
-    text: () => `你最终还是被带进了宫门。\n\n没有选秀的体面，只有冷眼与低语。你被安排在最不起眼的地方，做最杂的差事。\n\n（初始身份：杂役宫女）`,
-    effect: (s) => { s.rank = '杂役宫女'; s.phase = 'early'; s.favor = -5; s.year = 1; },
-    choices: () => [{ text: '咬牙活下去', next: 'year1' }]
+    text: () => `你最终还是进了宫门。\n\n没有选秀的体面，只有冷眼。你被塞进最不起眼的地方，干最杂的活。`,
+    effect: (s) => { s.rank = '杂役宫女'; s.phase = 'early'; s.favor = -6; s.year = 1; },
+    choices: () => [{ text: '咬牙过', next: 'year1' }]
   },
   enter_recommend: {
-    text: () => `靠着那人的「举荐」，你以答应的身份入了宫。\n\n起点比普通宫女高，却也多了一层说不清的人情债。\n\n（初始身份：答应）`,
-    effect: (s) => { s.rank = '答应'; s.phase = 'early'; s.favor = 5; s.gold += 20; s.year = 1; },
-    choices: () => [{ text: '小心走好每一步', next: 'year1' }]
+    text: () => `靠着那人的举荐，你以答应的身份进了宫。\n\n起点比普通宫女高一点，却也多了一层说不清的人情。`,
+    effect: (s) => { s.rank = '答应'; s.phase = 'early'; s.favor = 5; s.gold += 15; s.year = 1; },
+    choices: () => [{ text: '小心点走', next: 'year1' }]
   },
   escape_attempt: {
     text: (s) => {
-      if (s.attrs.胆识 >= 4 || s.attrs.体质 >= 4) {
-        return `你拼死反抗，趁乱逃了出去。\n\n此后数年你隐姓埋名，再也没有踏入宫门。\n\n有人说你后来嫁了人，有人说你远走他乡。总之，你避开了这座红墙。`;
+      if (s.attrs.胆识 >= 5 || s.attrs.体质 >= 5) {
+        return `你拼了，趁乱跑了出去。\n\n之后好些年你都没再靠近过那座宫。有人说你后来嫁了人，有人说你去了别的地方。总之，你躲开了。`;
       }
-      return `你反抗失败，被更严苛地看管起来，最终还是被送进了宫。\n\n这一次，你连最基本的体面都没有。`;
+      return `你反抗了，但没成功。被看管得更严，最后还是被送了进去。这一次连最基本的体面都没剩下。`;
     },
     effect: (s) => {
-      if (s.attrs.胆识 >= 4 || s.attrs.体质 >= 4) {
-        s.flags.escaped = true;
-      } else {
-        s.rank = '杂役宫女';
-        s.phase = 'early';
-        s.favor = -10;
-        s.health -= 15;
-        s.year = 1;
-      }
+      if (s.attrs.胆识 >= 5 || s.attrs.体质 >= 5) s.flags.escaped = true;
+      else { s.rank = '杂役宫女'; s.phase = 'early'; s.favor = -12; s.health -= 18; s.year = 1; }
     },
-    choices: (s) => s.flags.escaped
-      ? [{ text: '查看结局', next: 'ending_escape' }]
-      : [{ text: '进入深宫', next: 'year1' }]
+    choices: (s) => s.flags.escaped ? [{ text: '看看结局', next: 'ending_escape' }] : [{ text: '进宫', next: 'year1' }]
   },
-
-  // ----- 早期宫中 -----
   year1: {
-    text: (s) => `入宫第一年。\n\n你住在最偏的院子里，每天重复着洒扫、传话、伺候。\n\n有人教你规矩，有人冷眼看你出丑。你很快明白：在这里，活着本身就是一门功课。`,
+    text: () => `入宫第一年。\n\n你住在偏院，每天就是洒扫、传话、听训。有人教你规矩，有人等着看你出丑。你很快就明白，在这里活着本身就是一门手艺。`,
     choices: (s) => [
-      { text: '低头做事，尽量不惹事', next: 'y1_low', effect: (st) => { st.relations.eunuch += 5; st.flags.lowkey = true; } },
-      { text: '留意身边人，记住每个人的脸与脾气', next: 'y1_observe', effect: (st) => { st.attrs.心计 = Math.min(10, st.attrs.心计+1); st.flags.observant = true; } },
-      { text: '找机会表现才学或美貌', next: 'y1_show', cond: () => s.attrs.美貌 >= 3 || s.attrs.才学 >= 3 }
+      { text: '低头做事，尽量不惹事', next: 'y1_low', effect: (st) => { st.relations.eunuch += 4; st.flags.lowkey = true; } },
+      { text: '多看多记，摸清谁是谁', next: 'y1_observe', effect: (st) => { st.flags.observant = true; } },
+      { text: '找机会让上面的人看见自己', next: 'y1_show', cond: () => s.attrs.美貌 >= 4 || s.attrs.才学 >= 4 }
     ]
   },
-  y1_low: {
-    text: () => `你选择隐忍。日子平淡，却也少了刀锋。\n\n有位资深宫女偶尔会指点你两句，你记在心里。`,
-    choices: () => [{ text: '进入第二年', next: 'year2' }]
-  },
-  y1_observe: {
-    text: () => `你开始观察。谁爱告状，谁真正有用，谁只是嘴上厉害。\n\n信息一点点积累，虽然暂时用不上，但你觉得踏实。`,
-    choices: () => [{ text: '进入第二年', next: 'year2' }]
-  },
+  y1_low: { text: () => `你选了最稳的路。日子平淡，也少了些刀口。偶尔有老宫女指点你两句，你都记着。`, choices: () => [{ text: '到第二年', next: 'year2' }] },
+  y1_observe: { text: () => `你开始留心。谁爱告状，谁真正有用，谁只是嘴上厉害。这些东西暂时用不上，但你觉得心里有底。`, choices: () => [{ text: '到第二年', next: 'year2' }] },
   y1_show: {
-    text: (s) => {
-      if (s.attrs.美貌 >= 4) return `一次偶然的机会，你被上层看见。有人夸你「眉眼干净」。\n\n消息传到了某位主子耳中。你开始被叫去帮忙传话，偶尔能见到更高的人。`;
-      return `你展露了一点才学，被安排去抄写或整理文书。虽是小事，却让你离「有用」近了一步。`;
-    },
-    effect: (s) => { s.favor += 3; s.relations.emperor += 2; },
-    choices: () => [{ text: '进入第二年', next: 'year2' }]
+    text: (s) => s.attrs.美貌 >= 5 ? `有一次你被上层看见了。有人说「眉眼还干净」。消息传上去，你开始被叫去帮忙传话，偶尔能见到更高的人。` : `你露了一手才学，被安排去抄写文书。虽是小事，却让你离「有用」近了一步。`,
+    effect: (s) => { s.favor += 4; s.relations.emperor += 3; },
+    choices: () => [{ text: '到第二年', next: 'year2' }]
   },
-
   year2: {
-    text: () => `第二年，宫里来了新的一批人，也走了一些人。\n\n你开始被派去做更贴近主子的差事。一次，你听见两位主子在争论关于「新宠」的事。`,
+    text: () => `第二年，宫里进了新人，也走了些人。\n\n你被派去做更贴近主子的差事。有一次，你听见两位主子在说「新宠」的事。`,
     choices: () => [
-      { text: '装作没听见，继续做事', next: 'y2_ignore' },
-      { text: '记住内容，以后或许有用', next: 'y2_remember' },
-      { text: '故意让其中一人知道你听到了（试探）', next: 'y2_test', cond: (s) => s.attrs.胆识 >= 3 }
+      { text: '当没听见，继续干活', next: 'y2_ignore' },
+      { text: '记下来，说不定以后用得上', next: 'y2_remember' },
+      { text: '故意让其中一人知道你听到了', next: 'y2_test', cond: (s) => s.attrs.胆识 >= 4 }
     ]
   },
-  y2_ignore: {
-    text: () => `你当作耳旁风。日子继续过。\n\n有人说你懂事，有人说你没胆子。`,
-    choices: () => [{ text: '进入第三年', next: 'year3' }]
-  },
-  y2_remember: {
-    text: () => `你把听到的话默默记下。\n\n后来某次，这段信息帮你避开了一场无妄的牵连。`,
-    effect: (s) => { s.flags.info1 = true; s.relations.eunuch += 3; },
-    choices: () => [{ text: '进入第三年', next: 'year3' }]
-  },
+  y2_ignore: { text: () => `你当作耳旁风。有人说你懂事，有人说你没胆子。`, choices: () => [{ text: '到第三年', next: 'year3' }] },
+  y2_remember: { text: () => `你把话默默记下。后来某次，这段信息帮你避开了一场不必要的牵连。`, effect: (s) => { s.flags.info1 = true; s.relations.eunuch += 3; }, choices: () => [{ text: '到第三年', next: 'year3' }] },
   y2_test: {
-    text: (s) => {
-      if (s.attrs.心计 >= 3) return `你试探得刚好。对方意识到你「懂事」，反而对你多了几分留意。风险与机会同时上升。`;
-      return `你的试探有些露骨。对方笑了笑，却把你记在了心里——不一定是好事。`;
-    },
-    effect: (s) => { s.favor += s.attrs.心计 >= 3 ? 4 : -2; s.relations.empress += s.attrs.心计 >= 3 ? 5 : -5; },
-    choices: () => [{ text: '进入第三年', next: 'year3' }]
+    text: (s) => s.attrs.心计 >= 4 ? `你试探得刚好。对方意识到你「懂事」，反而对你多看了几眼。风险和机会一起上来了。` : `你的试探有点露骨。对方笑了笑，却把你记在了心里——不一定是好事。`,
+    effect: (s) => { s.favor += s.attrs.心计 >= 4 ? 5 : -3; s.relations.empress += s.attrs.心计 >= 4 ? 4 : -6; },
+    choices: () => [{ text: '到第三年', next: 'year3' }]
   },
-
   year3: {
-    text: (s) => `第三年。\n\n你已经不再是最新人。有人开始叫你「姐姐」。\n\n这一年，皇帝的巡幸路线偶尔会经过你所在的区域。有人偷偷准备，有人假装无事。`,
+    text: () => `第三年。你已经不是最新的那批人了。\n\n这一年皇帝的巡幸路线偶尔会经过你这边。有人偷偷准备，有人装作无事。`,
     choices: (s) => [
-      { text: '老老实实准备，不争不抢', next: 'y3_safe' },
-      { text: '稍作准备，若有机会便争取一面之缘', next: 'y3_try' },
+      { text: '老老实实准备，不争', next: 'y3_safe' },
+      { text: '稍微准备一下，有机会就争取一面', next: 'y3_try' },
       { text: '刻意避开，不想那么早被看见', next: 'y3_avoid', cond: () => s.flags.lowkey }
     ]
   },
-  y3_safe: {
-    text: () => `你按规矩做事。巡幸队伍过去了，你只是众多宫女中的一个。\n\n安全，却也平凡。`,
-    choices: () => [{ text: '继续', next: 'year4' }]
-  },
+  y3_safe: { text: () => `你按规矩做事。队伍过去了，你只是人群里的一个。安全，也平凡。`, choices: () => [{ text: '继续', next: 'year4' }] },
   y3_try: {
     text: (s) => {
-      const success = s.attrs.美貌 + s.attrs.气场 + (s.favor > 0 ? 2 : 0) >= 7;
-      if (success) {
-        return `你被看见了。\n\n皇帝多看了你一眼，问了两句无关紧要的话。回去后，有人通知你：以后可以跟着御前差事。\n\n恩宠的种子，悄悄发了芽。`;
-      }
-      return `你努力了，却并没有被特别注意到。\n\n或者被注意到了，只是对方没有表现出来。后宫的事，总是难说。`;
+      const ok = s.attrs.美貌 + s.attrs.气场 + (s.favor > 0 ? 2 : 0) >= 8;
+      return ok ? `你被看见了。皇帝多看了你一眼，问了两句无关紧要的话。回去后有人通知你，以后可以跟着御前的差事。恩宠的种子发了点芽。` : `你努力了，但并没有被特别注意到。或者被注意到了，只是对方没表现出来。后宫的事总是难说。`;
     },
     effect: (s) => {
-      const success = s.attrs.美貌 + s.attrs.气场 + (s.favor > 0 ? 2 : 0) >= 7;
-      if (success) {
-        s.favor += 8;
-        s.relations.emperor += 10;
-        s.rank = s.rank === '宫女' || s.rank === '杂役宫女' ? '答应' : s.rank;
-        s.flags.noticed = true;
-      }
+      const ok = s.attrs.美貌 + s.attrs.气场 + (s.favor > 0 ? 2 : 0) >= 8;
+      if (ok) { s.favor += 9; s.relations.emperor += 11; if (s.rank === '宫女' || s.rank === '杂役宫女') s.rank = '答应'; s.flags.noticed = true; }
     },
     choices: () => [{ text: '继续', next: 'year4' }]
   },
-  y3_avoid: {
-    text: () => `你刻意避开了那条路线。\n\n有人笑你没胆子，有人却在后来想起：那时候你就知道什么该碰、什么不该碰。`,
-    effect: (s) => { s.flags.cautious = true; },
-    choices: () => [{ text: '继续', next: 'year4' }]
-  },
-
+  y3_avoid: { text: () => `你刻意避开了。有人笑你没胆子，后来却有人想起：那时候你就知道什么该碰、什么不该碰。`, effect: (s) => { s.flags.cautious = true; }, choices: () => [{ text: '继续', next: 'year4' }] },
   year4: {
-    text: () => `第四年。\n\n宫里起了一点风波。有位主子失宠，牵连出一串人。\n\n你被问到是否知情。`,
+    text: () => `第四年，宫里起了点风波。有位主子失宠，牵连出一串人。\n\n你被问到是否知情。`,
     choices: (s) => [
-      { text: '一问三不知，保护自己', next: 'y4_deny' },
-      { text: '如实说自己知道的有限信息', next: 'y4_honest' },
-      { text: '借机把某位平时针对你的人牵进去', next: 'y4_frame', cond: () => s.attrs.心计 >= 4 && s.flags.observant }
+      { text: '一问三不知，先保自己', next: 'y4_deny' },
+      { text: '如实说自己知道的那点', next: 'y4_honest' },
+      { text: '借机把平时针对你的人扯进去', next: 'y4_frame', cond: () => s.attrs.心计 >= 5 && s.flags.observant }
     ]
   },
-  y4_deny: {
-    text: () => `你咬定不知情。最终风暴过去，你没事。\n\n也有人因此觉得你「没用」。`,
-    choices: () => [{ text: '进入第五年', next: 'year5' }]
-  },
-  y4_honest: {
-    text: () => `你说了自己知道的。信息有限，却显得诚恳。\n\n有人因此多看了你一眼，觉得你「还算实在」。`,
-    effect: (s) => { s.relations.eunuch += 5; s.relations.empress += 3; },
-    choices: () => [{ text: '进入第五年', next: 'year5' }]
-  },
-  y4_frame: {
-    text: () => `你借力打力，把矛头引向了另一个人。\n\n对方倒了霉，你暂时安全，也多了一层仇怨。\n\n后宫里，这种事从来不会被彻底忘记。`,
-    effect: (s) => { s.flags.framed = true; s.relations.sisterA -= 15; s.favor += 2; },
-    choices: () => [{ text: '进入第五年', next: 'year5' }]
-  },
-
+  y4_deny: { text: () => `你咬定不知情。风暴过去，你没事。也有人因此觉得你「没什么用」。`, choices: () => [{ text: '到第五年', next: 'year5' }] },
+  y4_honest: { text: () => `你说了自己知道的。信息不多，但显得实在。有人因此多看了你一眼。`, effect: (s) => { s.relations.eunuch += 5; s.relations.empress += 3; }, choices: () => [{ text: '到第五年', next: 'year5' }] },
+  y4_frame: { text: () => `你借力打力，把矛头引向了另一个人。对方倒了霉，你暂时安全，也多了一层仇。后宫里这种事，不会被彻底忘掉。`, effect: (s) => { s.flags.framed = true; s.relations.sisterA -= 14; s.favor += 2; }, choices: () => [{ text: '到第五年', next: 'year5' }] },
   year5: {
     text: (s) => {
-      let t = `第五年。你已经在宫中度过了五个春秋。\n\n`;
-      if (s.favor >= 10) t += `你开始被偶尔叫到御前。恩宠虽不稳，却比大多数人强。\n\n`;
+      let t = `第五年。你在宫里已经待了五个年头。\n\n`;
+      if (s.favor >= 12) t += `你偶尔会被叫到御前。恩宠不稳，但比大多数人强。\n\n`;
       else if (s.favor <= 0) t += `你依旧沉默在人群里，很少被上层记起。\n\n`;
-      else t += `你不显山不露水，却也慢慢有了自己的节奏。\n\n`;
-      t += `这一年，有人向你抛出了橄榄枝——一位主子想把你要到自己宫里使唤。`;
+      else t += `你不显山不露水，慢慢有了自己的节奏。\n\n`;
+      t += `这一年有人向你抛出橄榄枝——一位主子想把你要到自己宫里。`;
       return t;
     },
     choices: (s) => [
       { text: '接受，去更有权势的地方', next: 'y5_accept' },
       { text: '婉拒，继续留在原处', next: 'y5_refuse' },
-      { text: '趁机提出自己的条件', next: 'y5_negotiate', cond: () => s.attrs.气场 >= 3 || s.attrs.心计 >= 4 }
+      { text: '趁机谈点自己的条件', next: 'y5_negotiate', cond: () => s.attrs.气场 >= 4 || s.attrs.心计 >= 5 }
     ]
   },
   y5_accept: {
-    text: () => `你去了新的宫里。环境更好，规矩也更严。\n\n你开始接触到真正的「局」。`,
-    effect: (s) => { s.rank = s.rank === '答应' ? '常在' : (s.rank === '宫女' || s.rank === '杂役宫女' ? '答应' : s.rank); s.favor += 5; s.relations.empress += 8; },
+    text: () => `你去了新的宫。环境好了，规矩也更严。你开始接触到真正的「局」。`,
+    effect: (s) => { if (s.rank === '答应') s.rank = '常在'; else if (s.rank === '宫女' || s.rank === '杂役宫女') s.rank = '答应'; s.favor += 6; s.relations.empress += 7; },
     choices: () => [{ text: '进入中期', next: 'mid_start' }]
   },
-  y5_refuse: {
-    text: () => `你选择留下。有人说你傻，有人说你有自己的主意。\n\n至少，你暂时避开了更复杂的旋涡。`,
-    effect: (s) => { s.flags.independent = true; },
-    choices: () => [{ text: '进入中期', next: 'mid_start' }]
-  },
-  y5_negotiate: {
-    text: () => `你谈了条件。对方有些意外，最终同意了部分。\n\n你得到了更好的住处和一点自主权，也让对方记住了你「不简单」。`,
-    effect: (s) => { s.gold += 30; s.favor += 3; s.relations.empress += 5; s.flags.negotiated = true; },
-    choices: () => [{ text: '进入中期', next: 'mid_start' }]
-  },
-
-  // ----- 中期简化 -----
+  y5_refuse: { text: () => `你选择留下。有人说你傻，有人说你有自己的主意。至少暂时避开了更复杂的旋涡。`, effect: (s) => { s.flags.independent = true; }, choices: () => [{ text: '进入中期', next: 'mid_start' }] },
+  y5_negotiate: { text: () => `你谈了条件。对方有些意外，最终同意了部分。你得到更好的住处和一点自主权，也让对方记住了你「不简单」。`, effect: (s) => { s.gold += 35; s.favor += 4; s.relations.empress += 5; s.flags.negotiated = true; }, choices: () => [{ text: '进入中期', next: 'mid_start' }] },
   mid_start: {
-    text: (s) => `时间来到入宫第八到第十二年。\n\n你已经不再是新人。位份、人脉、敌人，都开始清晰起来。\n\n这一阶段，你必须决定自己想要什么。`,
-    effect: (s) => { s.year = 8; s.age = 23; s.phase = 'mid'; },
+    text: () => `时间到了入宫第八到第十二年。\n\n你已经不再是新人。位份、人脉、敌人，都开始清楚起来。这一阶段，你得想清楚自己到底要什么。`,
+    effect: (s) => { s.year = 9; s.age = 24; s.phase = 'mid'; },
     choices: (s) => [
-      { text: '全力争夺更高的位份与恩宠', next: 'mid_ambition' },
-      { text: '稳住现有位置，积累银两与退路', next: 'mid_safe' },
-      { text: '把重心放在某段感情或某个人身上', next: 'mid_love' },
-      { text: '开始暗中布局，为更远的目标做准备', next: 'mid_plot', cond: () => s.attrs.心计 >= 4 }
+      { text: '全力往上爬，争位份和恩宠', next: 'mid_ambition' },
+      { text: '稳住现有的，多攒点银子和退路', next: 'mid_safe' },
+      { text: '把重心放在某段感情上', next: 'mid_love' },
+      { text: '开始暗中布局，为更远的目标做准备', next: 'mid_plot', cond: () => s.attrs.心计 >= 5 }
     ]
   },
   mid_ambition: {
-    text: () => `你选择向上爬。\n\n每一次机会都尽量抓住，每一次风险也尽量计算。有人因此忌惮你，也有人因此愿意与你结盟。\n\n恩宠与位份在波动中上升。`,
+    text: () => `你选择往上走。每次机会都尽量抓，每次风险也尽量算。有人因此忌惮你，也有人愿意跟你站在一起。恩宠和位份在波动里往上走。`,
     effect: (s) => {
-      s.favor += 15 + s.attrs.美貌 + s.attrs.气场;
-      s.relations.emperor += 12;
-      if (s.rank === '答应' || s.rank === '常在') s.rank = '贵人';
+      s.favor += 16 + Math.floor(s.attrs.美貌 / 2) + Math.floor(s.attrs.气场 / 2);
+      s.relations.emperor += 13;
+      if (['答应', '常在'].includes(s.rank)) s.rank = '贵人';
       else if (s.rank === '贵人') s.rank = '嫔';
-      s.flags.ambitious = true;
-      s.year = 15;
-      s.age = 30;
+      s.flags.ambitious = true; s.year = 16; s.age = 31;
     },
     choices: () => [{ text: '走向后期', next: 'late_start' }]
   },
   mid_safe: {
-    text: () => `你选择稳住。\n\n不争第一，但也不做最后。银两一点一点攒着，人脉维持在「可用」的程度。\n\n有人笑你没追求，你只当听不见。`,
-    effect: (s) => {
-      s.gold += 80 + s.attrs.才学 * 5;
-      s.favor = Math.max(5, s.favor);
-      s.flags.safe = true;
-      s.year = 15;
-      s.age = 30;
-    },
+    text: () => `你选择稳住。不争第一，也不做最后。银子一点点攒着，人脉维持在「用得上」的程度。有人笑你没追求，你当听不见。`,
+    effect: (s) => { s.gold += 90 + s.attrs.才学 * 6; s.favor = Math.max(6, s.favor); s.flags.safe = true; s.year = 16; s.age = 31; },
     choices: () => [{ text: '走向后期', next: 'late_start' }]
   },
   mid_love: {
-    text: () => `你把心放在了某个人身上。\n\n或许是皇帝，或许是宫中另一位男子，或许是一位女子。\n\n感情让你在某些时候更柔软，也更危险。`,
-    effect: (s) => {
-      s.relations.emperor += 8;
-      s.relations.guard += 10;
-      s.relations.sisterA += 6;
-      s.flags.loveFocus = true;
-      s.year = 15;
-      s.age = 30;
-    },
+    text: () => `你把心放在了某个人身上。或许是皇帝，或许是宫里另一个人，或许是一位女子。感情让你在某些时候更软，也更危险。`,
+    effect: (s) => { s.relations.emperor += 9; s.relations.guard += 11; s.relations.sisterA += 7; s.flags.loveFocus = true; s.year = 16; s.age = 31; },
     choices: () => [{ text: '走向后期', next: 'late_start' }]
   },
   mid_plot: {
-    text: () => `你开始布局。\n\n不是为了眼前的一点恩宠，而是为了更远的东西——或许是真正的话语权，或许是某日能离开这里时的筹码。\n\n每一步都走得很慢，却很稳。`,
-    effect: (s) => {
-      s.attrs.心计 = Math.min(10, s.attrs.心计 + 1);
-      s.gold += 50;
-      s.flags.plotter = true;
-      s.relations.eunuch += 10;
-      s.year = 15;
-      s.age = 30;
-    },
+    text: () => `你开始布局。不是为了眼前的一点恩宠，而是为了更远的东西——真正的话语权，或者某天能离开时的筹码。每一步走得很慢，却很稳。`,
+    effect: (s) => { s.gold += 55; s.flags.plotter = true; s.relations.eunuch += 12; s.year = 16; s.age = 31; },
     choices: () => [{ text: '走向后期', next: 'late_start' }]
   },
-
-  // ----- 后期与结局触发 -----
   late_start: {
-    text: (s) => `入宫第十五到第二十五年。\n\n你已不再年轻。宫里的新人换了一茬又一茬，你却还在这里。\n\n有人已经离开，有人已经死去，有人成了你曾经仰望的位置。\n\n现在，是收束的时候了。`,
-    effect: (s) => { s.year = 22; s.age = 37; s.phase = 'late'; },
+    text: () => `入宫第十五到第二十五年。\n\n你已经不再年轻。宫里的新人换了一茬又一茬，你却还在这里。有人离开了，有人死了，有人坐上了你曾经仰望的位置。现在是收束的时候。`,
+    effect: (s) => { s.year = 23; s.age = 38; s.phase = 'late'; },
     choices: (s) => [
-      { text: '继续留在宫中，走到自己能走到的最高处', next: 'end_check' },
-      { text: '开始为离开做准备', next: 'end_leave_prep', cond: () => s.gold >= 60 || s.flags.safe || s.flags.plotter },
+      { text: '继续留在宫里，走到自己能走到的地方', next: 'end_check' },
+      { text: '开始为离开做准备', next: 'end_leave_prep', cond: () => s.gold >= 70 || s.flags.safe || s.flags.plotter },
       { text: '把最后的力气用在保护某人或某事上', next: 'end_protect' }
     ]
   },
-  end_leave_prep: {
-    text: () => `你开始收拾退路。\n\n银两、关系、可能的去处……每一步都要小心，不能让人看出你想走。\n\n有人成功了，有人在最后一步功亏一篑。`,
-    effect: (s) => { s.flags.wantLeave = true; },
-    choices: () => [{ text: '最终抉择', next: 'end_check' }]
-  },
-  end_protect: {
-    text: () => `你把力气放在了「保护」上。\n\n或许是一个孩子，或许是一个还愿意真心待你的人，或许只是某段不被承认的情分。\n\n在这座宫里，能护住什么，本身就是一种胜利。`,
-    effect: (s) => { s.flags.protector = true; s.relations.sisterA += 10; },
-    choices: () => [{ text: '最终抉择', next: 'end_check' }]
-  },
-
-  end_check: {
-    text: () => `岁月终于走到了这一刻。\n\n你回望来时的路，那些选择、那些沉默、那些赌上的和放弃的，都成了如今的你。`,
-    choices: () => [{ text: '查看此生结局', next: 'do_ending' }]
-  },
-
-  // 特殊结局
+  end_leave_prep: { text: () => `你开始收拾退路。银子、关系、可能的去处……每一步都要小心，不能让人看出你想走。有人成功了，有人在最后一步功亏一篑。`, effect: (s) => { s.flags.wantLeave = true; }, choices: () => [{ text: '最终', next: 'end_check' }] },
+  end_protect: { text: () => `你把力气放在了「保护」上。或许是一个孩子，或许是一个还愿意真心待你的人，或许只是某段不被承认的情分。在这座宫里，能护住什么，本身就是一种结果。`, effect: (s) => { s.flags.protector = true; s.relations.sisterA += 11; }, choices: () => [{ text: '最终', next: 'end_check' }] },
+  end_check: { text: () => `岁月走到了这一刻。你回望来时的路，那些选择、那些沉默、那些赌上的和放弃的，都成了现在的你。`, choices: () => [{ text: '看看此生如何', next: 'do_ending' }] },
   ending_escape: {
-    text: () => `你成功逃出了被送入宫的命运。\n\n此后的人生与红墙再无交集。你过着普通人的日子，有欢喜也有平淡。\n\n有人羡慕你躲过了深宫，有人觉得你错过了什么。\n\n只有你自己知道，那一晚的决定，值不值得。`,
-    effect: () => {},
+    text: () => `你成功躲开了被送进宫的命运。\n\n之后的人生和红墙再无交集。你过着普通人的日子，有欢喜也有平淡。有人羡慕你躲过了深宫，有人觉得你错过了什么。只有你自己清楚，那一晚的决定值不值得。`,
     choices: () => [{ text: '结束', next: 'show_ending_escape' }]
   }
 };
 
-// ===================== CORE LOOP =====================
-function startStory() {
-  showScreen('game-screen');
-  playEvent('outside_start');
-}
-
 function playEvent(id) {
   const ev = EVENTS[id];
-  if (!ev) {
-    // fallback ending
-    calculateEnding();
-    return;
-  }
-
+  if (!ev) { calculateEnding(); return; }
   if (ev.effect) ev.effect(state);
-
-  // special endings
   if (id === 'show_ending_escape') {
-    showEnding({
-      title: '逍遥宫外',
-      rank: '从未入宫',
-      text: '你避开了深宫，活成了另一个自己。没有位份，也没有枷锁。',
-      percent: 12
-    });
+    showEnding({ title: '宫外余生', rank: '从未入宫', text: '你没有踏进那座红墙。你的人生在别处展开。没有位份，也没有那些枷锁。', percent: 11 });
     return;
   }
-
-  if (id === 'do_ending') {
-    calculateEnding();
-    return;
-  }
-
+  if (id === 'do_ending') { calculateEnding(); return; }
   updateStatus();
   document.getElementById('year-label').textContent = `第 ${state.year} 年 · ${state.rank}`;
   document.getElementById('story-text').textContent = typeof ev.text === 'function' ? ev.text(state) : ev.text;
-
   const choices = (typeof ev.choices === 'function' ? ev.choices(state) : ev.choices) || [];
   const area = document.getElementById('choices-area');
   area.innerHTML = '';
-
   choices.forEach(c => {
     if (c.cond && !c.cond(state)) return;
     const btn = document.createElement('button');
     btn.className = 'choice-btn';
     btn.textContent = c.text;
-    btn.onclick = () => {
-      if (c.effect) c.effect(state);
-      // small year advance for some
-      if (['year1','year2','year3','year4','year5'].includes(id) || id.startsWith('y')) {
-        // handled inside
-      }
-      playEvent(c.next);
-    };
+    btn.onclick = () => { if (c.effect) c.effect(state); playEvent(c.next); };
     area.appendChild(btn);
   });
-
-  if (area.children.length === 0) {
-    area.innerHTML = '<p class="small-text">没有可用选项，命运已定。</p>';
-    setTimeout(() => calculateEnding(), 1500);
-  }
+  if (area.children.length === 0) setTimeout(() => calculateEnding(), 1200);
 }
 
-// ===================== ENDING SYSTEM =====================
 function calculateEnding() {
   const s = state;
-  let title = '';
-  let rank = s.rank;
-  let text = '';
-  let percent = 50;
-
-  // 优先级判断
+  let title = '', rank = s.rank, text = '', percent = 45;
   if (s.flags.escaped) {
-    title = '逍遥宫外';
-    rank = '从未入宫';
-    text = '你从未真正踏入那座红墙。你的人生在别处展开。';
-    percent = 8;
+    title = '宫外余生'; rank = '从未入宫'; text = '你没有踏进那座红墙。人生在别处展开，没有位份，也没有那些枷锁。'; percent = 11;
+  } else if (s.flags.wantLeave && s.gold >= 110 && s.health >= 55) {
+    title = '出宫开店'; rank = '自由人'; text = '你带着积蓄离开了皇宫，在京城开了家不大的店。宫里的旧人偶尔会来坐坐，赊账的、叙旧的都有。你终于能睡个整觉了。'; percent = 24;
+  } else if (s.flags.ambitious && s.favor >= 42 && s.attrs.气场 >= 4) {
+    title = '权倾后宫'; rank = (s.rank === '嫔' || s.favor >= 55) ? '贵妃' : '昭仪'; text = '你走到了自己能走的最高处。恩宠和权势交织，也带来无尽的算计。你赢了很多，也失去了一些。到最后，你已经不太分得清哪些是真心，哪些是必要。'; percent = 86;
+  } else if (s.flags.plotter && s.attrs.心计 >= 6 && s.relations.eunuch >= 14) {
+    title = '影中执棋'; rank = '无封号 · 有实权'; text = '你没有挂上最高的位份，却让很多决定经过你的手。有人怕你，有人用你，有人到死都不知道自己输在哪里。你活成了后宫里最安静的那种危险。'; percent = 92;
+  } else if (s.flags.protector && s.relations.sisterA >= 12) {
+    title = '护得一人'; rank = s.rank; text = '你没能改变整座宫，却护住了自己想护的人。在别人看来或许微不足道，对你而言已经足够。'; percent = 61;
+  } else if (s.flags.loveFocus && (s.relations.emperor >= 18 || s.relations.guard >= 14)) {
+    title = '情深缘浅'; rank = s.rank; text = '你把心给了某个人。有回报，也有代价。到最后你仍觉得，那段时光是真的。即使它从未被写进任何史书。'; percent = 47;
+  } else if (s.flags.safe && s.gold >= 90) {
+    title = '安稳余生'; rank = s.rank; text = '你没有大起大落。银两够用，身体还撑得住，仇家不多。平淡，却也是一种本事。很多人想要这样都要不到。'; percent = 53;
+  } else if (s.favor <= 0 && s.health < 48) {
+    title = '冷宫余年'; rank = '被遗忘的人'; text = '你被留在角落里。病痛和寂寞成了日常。有人来看过你一次，然后就再也没有。你最终以很低的姿态，结束了在宫中的岁月。'; percent = 16;
+  } else {
+    title = '宫中寻常'; rank = s.rank; text = '你不拔尖，也不垫底。活过了很多年，见过很多事。回望时说不上大成功，也说不上大失败。这大概就是大多数人的后宫人生。'; percent = 38;
   }
-  else if (s.flags.wantLeave && s.gold >= 100 && s.health >= 60) {
-    title = '出宫开店';
-    rank = '自由人';
-    text = '你带着积蓄离开了皇宫，在京城开了一家不大不小的店。\n宫里的旧人偶尔会来坐坐，赊账的、叙旧的都有。\n你终于能睡个整觉了。';
-    percent = 22;
-  }
-  else if (s.flags.ambitious && s.favor >= 40 && s.attrs.气场 >= 5) {
-    title = '权倾后宫';
-    rank = s.rank === '嫔' || s.favor >= 50 ? '贵妃' : '昭仪';
-    text = '你走到了自己能走的最高处。恩宠与权势交织，也带来无尽的算计。\n你赢了很多，也失去了一些。到最后，你已经不太分得清，哪些是真心，哪些是必要。';
-    percent = 85;
-  }
-  else if (s.flags.plotter && s.attrs.心计 >= 6 && s.relations.eunuch >= 15) {
-    title = '影中执棋';
-    rank = '无封号 · 实权';
-    text = '你没有挂上最高的位份，却让很多决定经过你的手。\n有人怕你，有人用你，有人到死都不知道自己输在哪里。\n你活成了后宫里最安静的那种危险。';
-    percent = 91;
-  }
-  else if (s.flags.protector && s.relations.sisterA >= 10) {
-    title = '护得一人';
-    rank = s.rank;
-    text = '你没能改变整座宫，却护住了自己想护的人。\n在别人看来或许微不足道，对你而言，已经足够。';
-    percent = 63;
-  }
-  else if (s.flags.loveFocus && (s.relations.emperor >= 20 || s.relations.guard >= 15)) {
-    title = '情深缘浅';
-    rank = s.rank;
-    text = '你把心给了某个人。有回报，也有代价。\n到最后你仍觉得，那段时光是真的。即使它从未被写进任何史书。';
-    percent = 48;
-  }
-  else if (s.flags.safe && s.gold >= 80) {
-    title = '安稳余生';
-    rank = s.rank;
-    text = '你没有大起大落。银两够用，健康尚可，仇家不多。\n平淡，却也是一种本事。很多人想要这样都要不到。';
-    percent = 55;
-  }
-  else if (s.favor <= 0 && s.health < 50) {
-    title = '冷宫余年';
-    rank = '废人';
-    text = '你被遗忘在角落里。病痛与寂寞成了日常。\n有人来看过你一次，然后就再也没有。\n你最终以一个很低的姿态，结束了在宫中的岁月。';
-    percent = 18;
-  }
-  else {
-    title = '宫中寻常';
-    rank = s.rank;
-    text = '你不拔尖，也不垫底。活过了很多年，见过很多事。\n回望时，说不上大成功，也说不上大失败。\n这大概就是大多数人的后宫人生。';
-    percent = 40;
-  }
-
-  // 微调
-  if (s.attrs.体质 >= 5) percent += 3;
-  if (s.flags.framed) percent -= 5;
-
-  showEnding({ title, rank, text, percent: Math.min(99, Math.max(5, percent)) });
+  if (s.attrs.体质 >= 5) percent += 4;
+  if (s.flags.framed) percent -= 6;
+  percent = Math.min(97, Math.max(8, percent));
+  showEnding({ title, rank, text, percent });
 }
 
 function showEnding({ title, rank, text, percent }) {
   document.getElementById('ending-title').textContent = title;
-  document.getElementById('ending-rank').textContent = `最终身份：${rank} · 活了 ${state.year} 年 · 超越 ${percent}% 的人`;
+  document.getElementById('ending-rank').textContent = `最终：${rank} · 活了 ${state.year} 年 · 超越 ${percent}% 的人`;
   document.getElementById('ending-text').textContent = text;
-
-  const stats = `
-    出身：${state.identity.name}<br>
-    美貌 ${state.attrs.美貌} · 心计 ${state.attrs.心计} · 才学 ${state.attrs.才学}<br>
-    胆识 ${state.attrs.胆识} · 体质 ${state.attrs.体质} · 气场 ${state.attrs.气场}<br>
-    最终恩宠：${state.favor} · 银两：${state.gold} · 健康：${state.health}
-  `;
-  document.getElementById('ending-stats').innerHTML = stats;
+  document.getElementById('ending-stats').innerHTML = `出身：${state.identity.name}<br>美貌 ${state.attrs.美貌} · 心计 ${state.attrs.心计} · 才学 ${state.attrs.才学}<br>胆识 ${state.attrs.胆识} · 体质 ${state.attrs.体质} · 气场 ${state.attrs.气场}<br>恩宠 ${state.favor} · 银两 ${state.gold} · 健康 ${state.health}`;
   showScreen('ending-screen');
 }
 
-// ===================== SAVE / LOAD =====================
 function saveGame() {
   localStorage.setItem('suki_save', JSON.stringify(state));
   alert('已存档');
@@ -882,14 +632,12 @@ function loadGame() {
   if (!raw) return;
   state = JSON.parse(raw);
   showScreen('game-screen');
-  // resume roughly at late if possible, else restart flow carefully
   if (state.phase === 'late') playEvent('late_start');
   else if (state.phase === 'mid') playEvent('mid_start');
   else if (state.phase === 'early') playEvent('year1');
   else playEvent('outside_start');
 }
 
-// init
 showScreen('title-screen');
 </script>
 </body>
