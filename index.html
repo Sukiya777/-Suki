@@ -3,22 +3,20 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-<meta name="apple-mobile-web-app-capable" content="yes">
 <title>素栖·Suki</title>
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;500;600&display=swap');
 
   :root {
-    --bg: #0f1419;
-    --card: #171d24;
-    --border: rgba(160, 175, 190, 0.15);
-    --accent: #8b9eb5;
-    --gold: #c9b896;
-    --text: #e2e6eb;
-    --dim: #8a96a5;
-    --bar-bg: #252d38;
-    --favor: #c17b7b;
-    --health: #7b9e8a;
+    --bg: #f3efe6;
+    --paper: #faf7f0;
+    --ink: #2c2418;
+    --ink-soft: #5c4e3a;
+    --accent: #8b5a4a;
+    --gold: #a67c52;
+    --line: #d4c8b0;
+    --favor: #b07070;
+    --health: #6a8f6e;
   }
 
   * {
@@ -26,33 +24,26 @@
     margin: 0;
     padding: 0;
     -webkit-tap-highlight-color: transparent;
-    -webkit-touch-callout: none;
   }
 
-  html {
+  html, body {
     touch-action: manipulation;
+    overscroll-behavior: none;
   }
 
   body {
     font-family: 'Noto Serif SC', 'Songti SC', serif;
     background: var(--bg);
-    color: var(--text);
+    color: var(--ink);
     min-height: 100vh;
-    line-height: 1.7;
+    line-height: 1.75;
     font-size: 16px;
-    overscroll-behavior: none;
-  }
-
-  /* 彻底防止双击缩放 */
-  button, .choice-btn, .btn {
-    touch-action: manipulation;
-    user-select: none;
   }
 
   .screen {
     display: none;
     min-height: 100vh;
-    padding: 20px 16px 40px;
+    padding: 18px 14px 40px;
     max-width: 460px;
     margin: 0 auto;
   }
@@ -61,23 +52,30 @@
   /* 标题 */
   #title-screen {
     text-align: center;
-    padding-top: 16vh;
+    padding-top: 14vh;
+    background: linear-gradient(180deg, #efe8d8 0%, #f3efe6 40%);
+  }
+  .title-ornament {
+    color: var(--gold);
+    font-size: 0.85rem;
+    letter-spacing: 0.5em;
+    margin-bottom: 12px;
   }
   .title-main {
-    font-size: 2.3rem;
-    font-weight: 500;
-    color: var(--gold);
-    letter-spacing: 0.2em;
+    font-size: 2.2rem;
+    font-weight: 600;
+    color: var(--ink);
+    letter-spacing: 0.18em;
   }
   .title-sub {
-    margin-top: 8px;
-    font-size: 0.75rem;
-    color: var(--dim);
-    letter-spacing: 0.4em;
+    margin-top: 6px;
+    font-size: 0.72rem;
+    color: var(--ink-soft);
+    letter-spacing: 0.35em;
   }
   .title-desc {
-    margin: 32px 10px 44px;
-    color: var(--dim);
+    margin: 28px 8px 40px;
+    color: var(--ink-soft);
     font-size: 0.9rem;
     line-height: 1.95;
   }
@@ -85,170 +83,160 @@
   .btn {
     display: block;
     width: 100%;
-    padding: 14px 18px;
-    margin: 10px 0;
-    border: 1px solid rgba(201, 184, 150, 0.35);
-    background: #1c232c;
-    color: var(--gold);
+    padding: 13px 16px;
+    margin: 9px 0;
+    border: 1px solid var(--line);
+    background: var(--paper);
+    color: var(--ink);
     font-family: inherit;
-    font-size: 0.98rem;
-    border-radius: 10px;
+    font-size: 0.96rem;
+    border-radius: 6px;
     cursor: pointer;
+    box-shadow: 0 1px 2px rgba(44,36,24,0.04);
   }
-  .btn:active { background: #252e3a; }
+  .btn:active { background: #f0ebe0; }
   .btn.primary {
-    background: linear-gradient(180deg, #2a3440, #1c252f);
-    border-color: rgba(201, 184, 150, 0.55);
+    background: #ebe4d4;
+    border-color: var(--gold);
+    color: var(--accent);
+    font-weight: 500;
   }
   .btn.small {
     display: inline-block;
     width: auto;
-    padding: 8px 16px;
-    font-size: 0.85rem;
-    margin: 5px 3px;
+    padding: 7px 14px;
+    font-size: 0.84rem;
+    margin: 4px 3px;
   }
 
   .card {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 16px;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 16px 14px;
     margin: 12px 0;
+    box-shadow: 0 2px 6px rgba(44,36,24,0.03);
   }
   .card h3 {
-    color: var(--gold);
+    color: var(--accent);
     font-size: 1rem;
     font-weight: 500;
     margin-bottom: 6px;
   }
 
-  /* ===== 状态栏（视觉化） ===== */
+  /* 状态栏 */
   #status-bar {
     position: sticky;
     top: 0;
     z-index: 50;
-    background: rgba(15, 20, 25, 0.94);
-    backdrop-filter: blur(10px);
-    border-bottom: 1px solid var(--border);
-    padding: 10px 12px 12px;
+    background: rgba(243,239,230,0.95);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line);
+    padding: 10px 10px 11px;
   }
-  .status-row {
+  .status-top {
     display: flex;
     justify-content: space-between;
-    align-items: center;
-    margin-bottom: 8px;
-    font-size: 0.8rem;
-    color: var(--dim);
+    font-size: 0.78rem;
+    color: var(--ink-soft);
+    margin-bottom: 7px;
   }
-  .status-row .highlight {
-    color: var(--gold);
-    font-weight: 500;
-  }
-  .bar-group {
+  .status-top strong { color: var(--ink); font-weight: 500; }
+  .bars {
     display: flex;
-    gap: 10px;
+    gap: 12px;
   }
-  .bar-item {
-    flex: 1;
-  }
-  .bar-label {
-    font-size: 0.7rem;
-    color: var(--dim);
-    margin-bottom: 3px;
+  .bar-box { flex: 1; }
+  .bar-name {
+    font-size: 0.68rem;
+    color: var(--ink-soft);
     display: flex;
     justify-content: space-between;
+    margin-bottom: 2px;
   }
   .bar-track {
-    height: 5px;
-    background: var(--bar-bg);
-    border-radius: 3px;
+    height: 4px;
+    background: #e5dfd0;
+    border-radius: 2px;
     overflow: hidden;
   }
-  .bar-fill {
-    height: 100%;
-    border-radius: 3px;
-    transition: width 0.35s ease;
-  }
-  .bar-favor { background: linear-gradient(90deg, #a66, var(--favor)); }
-  .bar-health { background: linear-gradient(90deg, #5a8, var(--health)); }
+  .bar-fill { height: 100%; border-radius: 2px; transition: width 0.3s; }
+  .f-favor { background: var(--favor); }
+  .f-health { background: var(--health); }
 
   .story {
-    font-size: 0.96rem;
+    font-size: 0.95rem;
     line-height: 1.9;
     white-space: pre-wrap;
+    color: var(--ink);
   }
 
   .choice-btn {
     display: block;
     width: 100%;
     text-align: left;
-    padding: 12px 14px;
-    margin: 8px 0;
-    background: rgba(28, 35, 44, 0.8);
-    border: 1px solid rgba(160, 175, 190, 0.18);
-    border-radius: 9px;
-    color: var(--text);
+    padding: 11px 13px;
+    margin: 7px 0;
+    background: #f7f3ea;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    color: var(--ink);
     font-family: inherit;
-    font-size: 0.93rem;
+    font-size: 0.92rem;
     cursor: pointer;
     line-height: 1.5;
   }
   .choice-btn:active {
-    border-color: rgba(201, 184, 150, 0.45);
-    background: #252e3a;
+    background: #efe8d8;
+    border-color: var(--gold);
   }
 
   .attr-row {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 11px 0;
-    border-bottom: 1px solid rgba(160, 175, 190, 0.08);
+    padding: 10px 0;
+    border-bottom: 1px solid #ebe4d4;
   }
   .attr-row:last-child { border-bottom: none; }
-  .attr-name { flex: 1; font-size: 0.94rem; }
-  .attr-tip { font-size: 0.75rem; color: var(--dim); margin-top: 2px; }
-  .attr-ctrl {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-  }
-  .attr-val {
-    min-width: 24px;
-    text-align: center;
-    color: var(--gold);
-    font-weight: 600;
-  }
-  .points-left {
-    text-align: center;
-    color: var(--gold);
-    margin: 6px 0 16px;
-    font-size: 0.95rem;
-  }
+  .attr-name { flex: 1; font-size: 0.93rem; }
+  .attr-tip { font-size: 0.72rem; color: var(--ink-soft); margin-top: 1px; }
+  .attr-ctrl { display: flex; align-items: center; gap: 10px; }
+  .attr-val { min-width: 22px; text-align: center; color: var(--accent); font-weight: 600; }
+  .points-left { text-align: center; color: var(--accent); margin: 4px 0 14px; font-size: 0.92rem; }
 
   .ending-title {
-    font-size: 1.5rem;
-    color: var(--gold);
+    font-size: 1.45rem;
+    color: var(--accent);
     text-align: center;
-    margin: 16px 0 4px;
+    margin: 14px 0 4px;
     font-weight: 500;
   }
   .ending-rank {
     text-align: center;
-    color: var(--dim);
-    font-size: 0.88rem;
-    margin-bottom: 20px;
+    color: var(--ink-soft);
+    font-size: 0.86rem;
+    margin-bottom: 18px;
   }
 
   .center { text-align: center; }
-  .mt { margin-top: 20px; }
-  .small { font-size: 0.8rem; color: var(--dim); }
-  .hint { font-size: 0.84rem; color: var(--dim); margin-bottom: 14px; text-align: center; }
+  .mt { margin-top: 18px; }
+  .small { font-size: 0.8rem; color: var(--ink-soft); }
+  .hint { font-size: 0.83rem; color: var(--ink-soft); margin-bottom: 12px; text-align: center; }
+
+  .deco {
+    text-align: center;
+    color: var(--gold);
+    font-size: 0.75rem;
+    letter-spacing: 0.4em;
+    margin: 6px 0;
+  }
 </style>
 </head>
 <body>
 
 <div id="title-screen" class="screen active">
+  <div class="title-ornament">◇ ◆ ◇</div>
   <div class="title-main">素栖·Suki</div>
   <div class="title-sub">S U K I</div>
   <div class="title-desc">
@@ -261,14 +249,16 @@
 </div>
 
 <div id="identity-screen" class="screen">
-  <h2 style="color:var(--gold);text-align:center;margin-bottom:6px;font-weight:500">你的出身</h2>
+  <div class="deco">◇</div>
+  <h2 style="color:var(--accent);text-align:center;margin-bottom:4px;font-weight:500">你的出身</h2>
   <p class="hint">不同出身会带来不同的起点和入宫契机</p>
   <div id="identity-list"></div>
 </div>
 
 <div id="attr-screen" class="screen">
-  <h2 style="color:var(--gold);text-align:center;margin-bottom:6px;font-weight:500">微调资质</h2>
-  <p class="hint">出身已经决定了基础能力，你还可以微调 6 点</p>
+  <div class="deco">◇</div>
+  <h2 style="color:var(--accent);text-align:center;margin-bottom:4px;font-weight:500">微调资质</h2>
+  <p class="hint">出身已有基础，你还可以微调 6 点</p>
   <div class="points-left">剩余可调：<span id="points-left">6</span></div>
   <div class="card" id="attr-list"></div>
   <button class="btn primary" onclick="confirmAttributes()">就这样吧</button>
@@ -277,10 +267,10 @@
 
 <div id="game-screen" class="screen">
   <div id="status-bar"></div>
-  <div class="card" style="margin-top:12px">
-    <div id="year-label" style="color:var(--gold);font-size:0.86rem;margin-bottom:10px"></div>
+  <div class="card" style="margin-top:10px">
+    <div id="year-label" style="color:var(--accent);font-size:0.84rem;margin-bottom:8px"></div>
     <div class="story" id="story-text"></div>
-    <div id="choices-area" style="margin-top:16px"></div>
+    <div id="choices-area" style="margin-top:14px"></div>
   </div>
   <div class="center mt">
     <button class="btn small" onclick="saveGame()">存档</button>
@@ -289,6 +279,7 @@
 </div>
 
 <div id="ending-screen" class="screen">
+  <div class="deco">◇ ◆ ◇</div>
   <div class="ending-title" id="ending-title"></div>
   <div class="ending-rank" id="ending-rank"></div>
   <div class="card">
@@ -339,22 +330,22 @@ function showScreen(id) {
 
 function updateStatus() {
   const s = state;
-  const favorPct = Math.min(100, Math.max(0, (s.favor + 20) / 80 * 100));
+  const favorPct = Math.min(100, Math.max(0, (s.favor + 15) / 70 * 100));
   const healthPct = Math.min(100, Math.max(0, s.health));
   document.getElementById('status-bar').innerHTML = `
-    <div class="status-row">
-      <span>第 <span class="highlight">${s.year}</span> 年 · <span class="highlight">${s.age}</span> 岁</span>
-      <span><span class="highlight">${s.rank}</span></span>
-      <span>银两 <span class="highlight">${s.gold}</span></span>
+    <div class="status-top">
+      <span>第 <strong>${s.year}</strong> 年 · <strong>${s.age}</strong> 岁</span>
+      <span><strong>${s.rank}</strong></span>
+      <span>银两 <strong>${s.gold}</strong></span>
     </div>
-    <div class="bar-group">
-      <div class="bar-item">
-        <div class="bar-label"><span>恩宠</span><span>${s.favor}</span></div>
-        <div class="bar-track"><div class="bar-fill bar-favor" style="width:${favorPct}%"></div></div>
+    <div class="bars">
+      <div class="bar-box">
+        <div class="bar-name"><span>恩宠</span><span>${s.favor}</span></div>
+        <div class="bar-track"><div class="bar-fill f-favor" style="width:${favorPct}%"></div></div>
       </div>
-      <div class="bar-item">
-        <div class="bar-label"><span>健康</span><span>${s.health}</span></div>
-        <div class="bar-track"><div class="bar-fill bar-health" style="width:${healthPct}%"></div></div>
+      <div class="bar-box">
+        <div class="bar-name"><span>健康</span><span>${s.health}</span></div>
+        <div class="bar-track"><div class="bar-fill f-health" style="width:${healthPct}%"></div></div>
       </div>
     </div>
   `;
@@ -423,6 +414,7 @@ function confirmAttributes() {
   playEvent('outside_start');
 }
 
+// 属性会随选择变化的事件系统
 const EVENTS = {
   outside_start: {
     text: (s) => `你今年十六岁，是${s.identity.name}。\n\n京里开始传选秀的风声。有人当回事，有人只当笑话听。你呢？`,
@@ -478,9 +470,9 @@ const EVENTS = {
   year1: {
     text: () => `入宫第一年。\n\n你住在偏院，每天就是洒扫、传话、听训。有人教你规矩，有人等着看你出丑。你很快就明白，在这里活着本身就是一门手艺。`,
     choices: (s) => [
-      { text: '低头做事，尽量不惹事', next: 'y1_low', effect: (st) => { st.relations.eunuch += 4; st.flags.lowkey = true; } },
-      { text: '多看多记，摸清谁是谁', next: 'y1_observe', effect: (st) => { st.flags.observant = true; } },
-      { text: '找机会让上面的人看见自己', next: 'y1_show', cond: () => s.attrs.美貌 >= 4 || s.attrs.才学 >= 4 }
+      { text: '低头做事，尽量不惹事', next: 'y1_low', effect: (st) => { st.relations.eunuch += 4; st.flags.lowkey = true; st.attrs.心计 = Math.min(10, st.attrs.心计 + 1); } },
+      { text: '多看多记，摸清谁是谁', next: 'y1_observe', effect: (st) => { st.flags.observant = true; st.attrs.心计 = Math.min(10, st.attrs.心计 + 1); } },
+      { text: '找机会让上面的人看见自己', next: 'y1_show', cond: () => s.attrs.美貌 >= 4 || s.attrs.才学 >= 4, effect: (st) => { st.attrs.气场 = Math.min(10, st.attrs.气场 + 1); } }
     ]
   },
   y1_low: { text: () => `你选了最稳的路。日子平淡，也少了些刀口。偶尔有老宫女指点你两句，你都记着。`, choices: () => [{ text: '到第二年', next: 'year2' }] },
@@ -494,8 +486,8 @@ const EVENTS = {
     text: () => `第二年，宫里进了新人，也走了些人。\n\n你被派去做更贴近主子的差事。有一次，你听见两位主子在说「新宠」的事。`,
     choices: () => [
       { text: '当没听见，继续干活', next: 'y2_ignore' },
-      { text: '记下来，说不定以后用得上', next: 'y2_remember' },
-      { text: '故意让其中一人知道你听到了', next: 'y2_test', cond: (s) => s.attrs.胆识 >= 4 }
+      { text: '记下来，说不定以后用得上', next: 'y2_remember', effect: (st) => { st.attrs.心计 = Math.min(10, st.attrs.心计 + 1); } },
+      { text: '故意让其中一人知道你听到了', next: 'y2_test', cond: (s) => s.attrs.胆识 >= 4, effect: (st) => { st.attrs.胆识 = Math.min(10, st.attrs.胆识 + 1); } }
     ]
   },
   y2_ignore: { text: () => `你当作耳旁风。有人说你懂事，有人说你没胆子。`, choices: () => [{ text: '到第三年', next: 'year3' }] },
@@ -521,7 +513,13 @@ const EVENTS = {
     },
     effect: (s) => {
       const ok = s.attrs.美貌 + s.attrs.气场 + (s.favor > 0 ? 2 : 0) >= 8;
-      if (ok) { s.favor += 9; s.relations.emperor += 11; if (s.rank === '宫女' || s.rank === '杂役宫女') s.rank = '答应'; s.flags.noticed = true; }
+      if (ok) {
+        s.favor += 9;
+        s.relations.emperor += 11;
+        if (s.rank === '宫女' || s.rank === '杂役宫女') s.rank = '答应';
+        s.flags.noticed = true;
+        s.attrs.气场 = Math.min(10, s.attrs.气场 + 1);
+      }
     },
     choices: () => [{ text: '继续', next: 'year4' }]
   },
@@ -531,7 +529,7 @@ const EVENTS = {
     choices: (s) => [
       { text: '一问三不知，先保自己', next: 'y4_deny' },
       { text: '如实说自己知道的那点', next: 'y4_honest' },
-      { text: '借机把平时针对你的人扯进去', next: 'y4_frame', cond: () => s.attrs.心计 >= 5 && s.flags.observant }
+      { text: '借机把平时针对你的人扯进去', next: 'y4_frame', cond: () => s.attrs.心计 >= 5 && s.flags.observant, effect: (st) => { st.attrs.心计 = Math.min(10, st.attrs.心计 + 1); } }
     ]
   },
   y4_deny: { text: () => `你咬定不知情。风暴过去，你没事。也有人因此觉得你「没什么用」。`, choices: () => [{ text: '到第五年', next: 'year5' }] },
@@ -549,12 +547,16 @@ const EVENTS = {
     choices: (s) => [
       { text: '接受，去更有权势的地方', next: 'y5_accept' },
       { text: '婉拒，继续留在原处', next: 'y5_refuse' },
-      { text: '趁机谈点自己的条件', next: 'y5_negotiate', cond: () => s.attrs.气场 >= 4 || s.attrs.心计 >= 5 }
+      { text: '趁机谈点自己的条件', next: 'y5_negotiate', cond: () => s.attrs.气场 >= 4 || s.attrs.心计 >= 5, effect: (st) => { st.attrs.气场 = Math.min(10, st.attrs.气场 + 1); } }
     ]
   },
   y5_accept: {
     text: () => `你去了新的宫。环境好了，规矩也更严。你开始接触到真正的「局」。`,
-    effect: (s) => { if (s.rank === '答应') s.rank = '常在'; else if (s.rank === '宫女' || s.rank === '杂役宫女') s.rank = '答应'; s.favor += 6; s.relations.empress += 7; },
+    effect: (s) => {
+      if (s.rank === '答应') s.rank = '常在';
+      else if (s.rank === '宫女' || s.rank === '杂役宫女') s.rank = '答应';
+      s.favor += 6; s.relations.empress += 7;
+    },
     choices: () => [{ text: '进入中期', next: 'mid_start' }]
   },
   y5_refuse: { text: () => `你选择留下。有人说你傻，有人说你有自己的主意。至少暂时避开了更复杂的旋涡。`, effect: (s) => { s.flags.independent = true; }, choices: () => [{ text: '进入中期', next: 'mid_start' }] },
@@ -563,10 +565,10 @@ const EVENTS = {
     text: () => `时间到了入宫第八到第十二年。\n\n你已经不再是新人。位份、人脉、敌人，都开始清楚起来。这一阶段，你得想清楚自己到底要什么。`,
     effect: (s) => { s.year = 9; s.age = 24; s.phase = 'mid'; },
     choices: (s) => [
-      { text: '全力往上爬，争位份和恩宠', next: 'mid_ambition' },
+      { text: '全力往上爬，争位份和恩宠', next: 'mid_ambition', effect: (st) => { st.attrs.气场 = Math.min(10, st.attrs.气场 + 1); st.attrs.胆识 = Math.min(10, st.attrs.胆识 + 1); } },
       { text: '稳住现有的，多攒点银子和退路', next: 'mid_safe' },
       { text: '把重心放在某段感情上', next: 'mid_love' },
-      { text: '开始暗中布局，为更远的目标做准备', next: 'mid_plot', cond: () => s.attrs.心计 >= 5 }
+      { text: '开始暗中布局，为更远的目标做准备', next: 'mid_plot', cond: () => s.attrs.心计 >= 5, effect: (st) => { st.attrs.心计 = Math.min(10, st.attrs.心计 + 1); } }
     ]
   },
   mid_ambition: {
