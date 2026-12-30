@@ -8,252 +8,129 @@
   @import url('https://fonts.googleapis.com/css2?family=ZCOOL+XiaoWei&family=Noto+Sans+SC:wght@400;500&display=swap');
 
   :root {
-    --bg: #e8e0d0;
-    --paper: #f7f1e5;
-    --paper2: #efe7d6;
+    --bg: #e6ddd0;
+    --paper: #f8f2e8;
+    --paper2: #f0e8d8;
     --ink: #3a2f24;
     --ink2: #6b5c4a;
     --accent: #9a6b4f;
-    --line: #d2c4a8;
-    --shadow: rgba(58, 47, 36, 0.08);
-    --favor: #a86b6b;
-    --health: #6d8f6a;
+    --line: #d0c2a6;
+    --shadow: rgba(58,47,36,0.1);
   }
 
-  * {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-    -webkit-tap-highlight-color: transparent;
-  }
-
-  html, body {
-    touch-action: manipulation;
-    overscroll-behavior: none;
-  }
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  html, body { touch-action: manipulation; overscroll-behavior: none; }
 
   body {
     font-family: 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;
-    background: 
-      radial-gradient(ellipse at 20% 0%, #ebe3d2 0%, transparent 50%),
-      radial-gradient(ellipse at 80% 100%, #e2d8c4 0%, transparent 45%),
-      var(--bg);
+    background-color: var(--bg);
+    background-image:
+      radial-gradient(circle at 12% 18%, rgba(180,150,110,0.12) 0%, transparent 42%),
+      radial-gradient(circle at 88% 82%, rgba(160,130,100,0.1) 0%, transparent 40%),
+      repeating-linear-gradient(0deg, transparent, transparent 27px, rgba(90,70,50,0.03) 27px, rgba(90,70,50,0.03) 28px),
+      repeating-linear-gradient(90deg, transparent, transparent 27px, rgba(90,70,50,0.03) 27px, rgba(90,70,50,0.03) 28px);
     color: var(--ink);
     min-height: 100vh;
     line-height: 1.7;
     font-size: 16px;
   }
 
-  .screen {
-    display: none;
-    min-height: 100vh;
-    padding: 16px 14px 36px;
-    max-width: 460px;
-    margin: 0 auto;
-  }
+  .screen { display: none; min-height: 100vh; padding: 14px 12px 32px; max-width: 460px; margin: 0 auto; }
   .screen.active { display: block; }
 
-  /* 标题 */
-  #title-screen {
-    text-align: center;
-    padding-top: 12vh;
-  }
-  .title-deco {
-    color: var(--accent);
-    font-size: 0.9rem;
-    letter-spacing: 0.6em;
-    margin-bottom: 10px;
-    opacity: 0.7;
-  }
-  .title-main {
-    font-family: 'ZCOOL XiaoWei', 'Noto Serif SC', serif;
-    font-size: 2.35rem;
-    color: var(--ink);
-    letter-spacing: 0.2em;
-  }
-  .title-sub {
-    margin-top: 6px;
-    font-size: 0.72rem;
-    color: var(--ink2);
-    letter-spacing: 0.4em;
-  }
-  .title-desc {
-    margin: 26px 6px 36px;
-    color: var(--ink2);
-    font-size: 0.9rem;
-    line-height: 1.95;
-  }
+  #title-screen { text-align: center; padding-top: 11vh; }
+  .title-deco { color: var(--accent); font-size: 0.95rem; letter-spacing: 0.5em; margin-bottom: 8px; opacity: 0.65; }
+  .title-main { font-family: 'ZCOOL XiaoWei', serif; font-size: 2.3rem; letter-spacing: 0.18em; }
+  .title-sub { margin-top: 5px; font-size: 0.7rem; color: var(--ink2); letter-spacing: 0.4em; }
+  .title-desc { margin: 24px 4px 32px; color: var(--ink2); font-size: 0.9rem; line-height: 1.95; }
 
   .btn {
-    display: block;
-    width: 100%;
-    padding: 13px 16px;
-    margin: 9px 0;
-    border: 1px solid var(--line);
-    background: var(--paper);
-    color: var(--ink);
-    font-family: inherit;
-    font-size: 0.95rem;
-    border-radius: 8px;
-    cursor: pointer;
-    box-shadow: 0 2px 4px var(--shadow);
+    display: block; width: 100%; padding: 12px 14px; margin: 8px 0;
+    border: 1px solid var(--line); background: var(--paper); color: var(--ink);
+    font-family: inherit; font-size: 0.94rem; border-radius: 8px; cursor: pointer;
+    box-shadow: 0 2px 5px var(--shadow);
   }
-  .btn:active {
-    background: var(--paper2);
-    transform: translateY(1px);
-  }
+  .btn:active { background: var(--paper2); }
   .btn.primary {
-    background: linear-gradient(180deg, #f0e8d6, #e8dfc8);
-    border-color: #c4a882;
-    color: var(--accent);
-    font-weight: 500;
-    box-shadow: 0 2px 6px var(--shadow);
+    background: linear-gradient(180deg, #f2ead8, #e8dfc6);
+    border-color: #c4a882; color: var(--accent); font-weight: 500;
   }
-  .btn.small {
-    display: inline-block;
-    width: auto;
-    padding: 7px 14px;
-    font-size: 0.84rem;
-    margin: 4px 3px;
-  }
+  .btn.small { display: inline-block; width: auto; padding: 6px 12px; font-size: 0.82rem; margin: 3px; }
 
   .card {
     background: var(--paper);
     border: 1px solid var(--line);
     border-radius: 10px;
-    padding: 15px 14px;
-    margin: 11px 0;
-    box-shadow: 0 3px 8px var(--shadow);
+    padding: 14px 13px;
+    margin: 10px 0;
+    box-shadow: 0 3px 10px var(--shadow);
+    position: relative;
   }
-  .card h3 {
-    font-family: 'ZCOOL XiaoWei', serif;
-    color: var(--accent);
-    font-size: 1.05rem;
-    margin-bottom: 5px;
+  .card::before {
+    content: '';
+    position: absolute; top: 6px; left: 6px; right: 6px; bottom: 6px;
+    border: 1px solid rgba(180,150,110,0.15);
+    border-radius: 7px;
+    pointer-events: none;
   }
+  .card h3 { font-family: 'ZCOOL XiaoWei', serif; color: var(--accent); font-size: 1.05rem; margin-bottom: 4px; }
 
-  /* 状态栏 */
+  /* 游戏内状态栏（含属性条） */
   #status-bar {
-    position: sticky;
-    top: 0;
-    z-index: 50;
-    background: rgba(232, 224, 208, 0.92);
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(232,221,208,0.94);
     backdrop-filter: blur(8px);
     border-bottom: 1px solid var(--line);
-    padding: 9px 10px 10px;
+    padding: 8px 8px 9px;
   }
   .st-top {
-    display: flex;
-    justify-content: space-between;
-    font-size: 0.78rem;
-    color: var(--ink2);
-    margin-bottom: 6px;
+    display: flex; justify-content: space-between; font-size: 0.76rem; color: var(--ink2); margin-bottom: 5px;
   }
   .st-top b { color: var(--ink); font-weight: 500; }
-  .st-bars {
-    display: flex;
-    gap: 10px;
-  }
+  .st-main-bars { display: flex; gap: 8px; margin-bottom: 6px; }
   .st-bar { flex: 1; }
-  .st-label {
-    font-size: 0.68rem;
-    color: var(--ink2);
-    display: flex;
-    justify-content: space-between;
-    margin-bottom: 2px;
-  }
-  .st-track {
-    height: 5px;
-    background: #ddd4c0;
-    border-radius: 3px;
-    overflow: hidden;
-  }
-  .st-fill { height: 100%; border-radius: 3px; transition: width 0.3s; }
-  .f-favor { background: linear-gradient(90deg, #c48, var(--favor)); }
-  .f-health { background: linear-gradient(90deg, #8a6, var(--health)); }
+  .st-label { font-size: 0.65rem; color: var(--ink2); display: flex; justify-content: space-between; margin-bottom: 1px; }
+  .st-track { height: 4px; background: #d9d0bc; border-radius: 2px; overflow: hidden; }
+  .st-fill { height: 100%; border-radius: 2px; transition: width 0.3s; }
+  .f-favor { background: #a86b6b; }
+  .f-health { background: #6d8f6a; }
 
-  .story {
-    font-size: 0.95rem;
-    line-height: 1.9;
-    white-space: pre-wrap;
+  .attr-bars {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 4px 8px;
   }
+  .ab-item { }
+  .ab-name { font-size: 0.62rem; color: var(--ink2); margin-bottom: 1px; }
+  .ab-track { height: 3px; background: #d9d0bc; border-radius: 2px; overflow: hidden; }
+  .ab-fill { height: 100%; background: linear-gradient(90deg, #c4a882, var(--accent)); border-radius: 2px; }
+
+  .story { font-size: 0.94rem; line-height: 1.9; white-space: pre-wrap; }
 
   .choice-btn {
-    display: block;
-    width: 100%;
-    text-align: left;
-    padding: 11px 13px;
-    margin: 7px 0;
-    background: #f5efe3;
-    border: 1px solid var(--line);
-    border-radius: 8px;
-    color: var(--ink);
-    font-family: inherit;
-    font-size: 0.92rem;
-    cursor: pointer;
-    line-height: 1.5;
-    box-shadow: 0 1px 3px var(--shadow);
+    display: block; width: 100%; text-align: left; padding: 10px 12px; margin: 6px 0;
+    background: #f5efe3; border: 1px solid var(--line); border-radius: 8px;
+    color: var(--ink); font-family: inherit; font-size: 0.91rem; cursor: pointer;
+    line-height: 1.5; box-shadow: 0 1px 3px var(--shadow);
   }
-  .choice-btn:active {
-    background: #ebe3d0;
-    border-color: #c4a882;
-  }
+  .choice-btn:active { background: #ebe3d0; border-color: #c4a882; }
 
-  /* 属性进度条 */
-  .attr-row {
-    padding: 9px 0;
-    border-bottom: 1px solid #e5dcc8;
-  }
+  .attr-row { padding: 8px 0; border-bottom: 1px solid #e5dcc8; }
   .attr-row:last-child { border-bottom: none; }
-  .attr-head {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 4px;
-  }
+  .attr-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 3px; }
   .attr-name { font-size: 0.9rem; }
-  .attr-ctrl {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-  }
-  .attr-track {
-    height: 6px;
-    background: #ddd4c0;
-    border-radius: 3px;
-    overflow: hidden;
-  }
-  .attr-fill {
-    height: 100%;
-    background: linear-gradient(90deg, #c4a882, var(--accent));
-    border-radius: 3px;
-    transition: width 0.25s;
-  }
-  .points-left {
-    text-align: center;
-    color: var(--accent);
-    margin: 4px 0 12px;
-    font-size: 0.9rem;
-  }
+  .attr-ctrl { display: flex; gap: 6px; }
+  .attr-track { height: 5px; background: #d9d0bc; border-radius: 3px; overflow: hidden; }
+  .attr-fill { height: 100%; background: linear-gradient(90deg, #c4a882, var(--accent)); border-radius: 3px; }
+  .points-left { text-align: center; color: var(--accent); margin: 2px 0 10px; font-size: 0.9rem; }
 
-  .ending-title {
-    font-family: 'ZCOOL XiaoWei', serif;
-    font-size: 1.5rem;
-    color: var(--accent);
-    text-align: center;
-    margin: 12px 0 4px;
-  }
-  .ending-rank {
-    text-align: center;
-    color: var(--ink2);
-    font-size: 0.85rem;
-    margin-bottom: 16px;
-  }
+  .ending-title { font-family: 'ZCOOL XiaoWei', serif; font-size: 1.45rem; color: var(--accent); text-align: center; margin: 10px 0 3px; }
+  .ending-rank { text-align: center; color: var(--ink2); font-size: 0.84rem; margin-bottom: 14px; }
 
   .center { text-align: center; }
-  .mt { margin-top: 16px; }
-  .small { font-size: 0.8rem; color: var(--ink2); }
-  .hint { font-size: 0.83rem; color: var(--ink2); margin-bottom: 10px; text-align: center; }
+  .mt { margin-top: 14px; }
+  .small { font-size: 0.78rem; color: var(--ink2); }
+  .hint { font-size: 0.82rem; color: var(--ink2); margin-bottom: 8px; text-align: center; }
 </style>
 </head>
 <body>
@@ -288,10 +165,10 @@
 
 <div id="game-screen" class="screen">
   <div id="status-bar"></div>
-  <div class="card" style="margin-top:10px">
-    <div id="year-label" style="color:var(--accent);font-size:0.84rem;margin-bottom:8px;font-family:'ZCOOL XiaoWei',serif"></div>
+  <div class="card" style="margin-top:8px">
+    <div id="year-label" style="color:var(--accent);font-size:0.83rem;margin-bottom:7px;font-family:'ZCOOL XiaoWei',serif"></div>
     <div class="story" id="story-text"></div>
-    <div id="choices-area" style="margin-top:12px"></div>
+    <div id="choices-area" style="margin-top:11px"></div>
   </div>
   <div class="center mt">
     <button class="btn small" onclick="saveGame()">存档</button>
@@ -302,13 +179,8 @@
 <div id="ending-screen" class="screen">
   <div class="ending-title" id="ending-title"></div>
   <div class="ending-rank" id="ending-rank"></div>
-  <div class="card">
-    <div class="story" id="ending-text"></div>
-  </div>
-  <div class="card">
-    <h3>此生概览</h3>
-    <div id="ending-stats" class="small"></div>
-  </div>
+  <div class="card"><div class="story" id="ending-text"></div></div>
+  <div class="card"><h3>此生概览</h3><div id="ending-stats" class="small"></div></div>
   <button class="btn primary" onclick="showScreen('title-screen')">再来一次</button>
 </div>
 
@@ -343,22 +215,21 @@ function defaultState() {
 function showScreen(id) {
   document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
   document.getElementById(id).classList.add('active');
-  if (id === 'title-screen') {
-    document.getElementById('load-btn').style.display = localStorage.getItem('suki_save') ? 'block' : 'none';
-  }
+  if (id === 'title-screen') document.getElementById('load-btn').style.display = localStorage.getItem('suki_save') ? 'block' : 'none';
 }
 
 function updateStatus() {
   const s = state;
   const favorPct = Math.min(100, Math.max(0, (s.favor + 15) / 70 * 100));
   const healthPct = Math.min(100, Math.max(0, s.health));
+  const ab = (k) => Math.min(100, (s.attrs[k] || 1) * 10);
   document.getElementById('status-bar').innerHTML = `
     <div class="st-top">
       <span>第 <b>${s.year}</b> 年 · <b>${s.age}</b> 岁</span>
       <span><b>${s.rank}</b></span>
       <span>银两 <b>${s.gold}</b></span>
     </div>
-    <div class="st-bars">
+    <div class="st-main-bars">
       <div class="st-bar">
         <div class="st-label"><span>恩宠</span><span>${s.favor}</span></div>
         <div class="st-track"><div class="st-fill f-favor" style="width:${favorPct}%"></div></div>
@@ -367,6 +238,14 @@ function updateStatus() {
         <div class="st-label"><span>健康</span><span>${s.health}</span></div>
         <div class="st-track"><div class="st-fill f-health" style="width:${healthPct}%"></div></div>
       </div>
+    </div>
+    <div class="attr-bars">
+      <div class="ab-item"><div class="ab-name">美貌</div><div class="ab-track"><div class="ab-fill" style="width:${ab('美貌')}%"></div></div></div>
+      <div class="ab-item"><div class="ab-name">心计</div><div class="ab-track"><div class="ab-fill" style="width:${ab('心计')}%"></div></div></div>
+      <div class="ab-item"><div class="ab-name">才学</div><div class="ab-track"><div class="ab-fill" style="width:${ab('才学')}%"></div></div></div>
+      <div class="ab-item"><div class="ab-name">胆识</div><div class="ab-track"><div class="ab-fill" style="width:${ab('胆识')}%"></div></div></div>
+      <div class="ab-item"><div class="ab-name">体质</div><div class="ab-track"><div class="ab-fill" style="width:${ab('体质')}%"></div></div></div>
+      <div class="ab-item"><div class="ab-name">气场</div><div class="ab-track"><div class="ab-fill" style="width:${ab('气场')}%"></div></div></div>
     </div>
   `;
 }
@@ -397,11 +276,9 @@ function renderAttributes() {
   const used = currentSum - baseSum;
   const left = ADJUST_POINTS - used;
   document.getElementById('points-left').textContent = left;
-
   document.getElementById('attr-list').innerHTML = ATTRS.map(a => {
     const base = state.identity.base[a.key];
     const cur = state.attrs[a.key];
-    const pct = Math.min(100, cur * 10);
     return `
       <div class="attr-row">
         <div class="attr-head">
@@ -411,7 +288,7 @@ function renderAttributes() {
             <button class="btn small" onclick="changeAttr('${a.key}',1)" ${left <= 0 ? 'disabled' : ''}>＋</button>
           </div>
         </div>
-        <div class="attr-track"><div class="attr-fill" style="width:${pct}%"></div></div>
+        <div class="attr-track"><div class="attr-fill" style="width:${Math.min(100,cur*10)}%"></div></div>
       </div>
     `;
   }).join('');
@@ -474,12 +351,9 @@ const EVENTS = {
     choices: () => [{ text: '小心点走', next: 'year1' }]
   },
   escape_attempt: {
-    text: (s) => {
-      if (s.attrs.胆识 >= 5 || s.attrs.体质 >= 5) {
-        return `你拼了，趁乱跑了出去。\n\n之后好些年你都没再靠近过那座宫。有人说你后来嫁了人，有人说你去了别的地方。总之，你躲开了。`;
-      }
-      return `你反抗了，但没成功。被看管得更严，最后还是被送了进去。这一次连最基本的体面都没剩下。`;
-    },
+    text: (s) => s.attrs.胆识 >= 5 || s.attrs.体质 >= 5
+      ? `你拼了，趁乱跑了出去。\n\n之后好些年你都没再靠近过那座宫。有人说你后来嫁了人，有人说你去了别的地方。总之，你躲开了。`
+      : `你反抗了，但没成功。被看管得更严，最后还是被送了进去。这一次连最基本的体面都没剩下。`,
     effect: (s) => {
       if (s.attrs.胆识 >= 5 || s.attrs.体质 >= 5) s.flags.escaped = true;
       else { s.rank = '杂役宫女'; s.phase = 'early'; s.favor = -12; s.health -= 18; s.year = 1; }
@@ -535,8 +409,7 @@ const EVENTS = {
       if (ok) {
         s.favor += 9; s.relations.emperor += 11;
         if (s.rank === '宫女' || s.rank === '杂役宫女') s.rank = '答应';
-        s.flags.noticed = true;
-        s.attrs.气场 = Math.min(10, s.attrs.气场 + 1);
+        s.flags.noticed = true; s.attrs.气场 = Math.min(10, s.attrs.气场 + 1);
       }
     },
     choices: () => [{ text: '继续', next: 'year4' }]
@@ -565,7 +438,7 @@ const EVENTS = {
     choices: (s) => [
       { text: '接受，去更有权势的地方', next: 'y5_accept' },
       { text: '婉拒，继续留在原处', next: 'y5_refuse' },
-      { text: '趁机谈点自己的条件（需要一些银两铺路）', next: 'y5_negotiate', cond: () => (s.attrs.气场 >= 4 || s.attrs.心计 >= 5) && s.gold >= 20, effect: (st) => { st.attrs.气场 = Math.min(10, st.attrs.气场 + 1); st.gold -= 15; } }
+      { text: '趁机谈点自己的条件（需要银两）', next: 'y5_negotiate', cond: () => (s.attrs.气场 >= 4 || s.attrs.心计 >= 5) && s.gold >= 20, effect: (st) => { st.attrs.气场 = Math.min(10, st.attrs.气场 + 1); st.gold -= 15; } }
     ]
   },
   y5_accept: {
@@ -578,7 +451,7 @@ const EVENTS = {
     choices: () => [{ text: '进入中期', next: 'mid_start' }]
   },
   y5_refuse: { text: () => `你选择留下。有人说你傻，有人说你有自己的主意。至少暂时避开了更复杂的旋涡。`, effect: (s) => { s.flags.independent = true; }, choices: () => [{ text: '进入中期', next: 'mid_start' }] },
-  y5_negotiate: { text: () => `你谈了条件，也花了点银子铺路。对方有些意外，最终同意了部分。你得到更好的住处和一点自主权，也让对方记住了你「不简单」。`, effect: (s) => { s.gold += 10; s.favor += 4; s.relations.empress += 5; s.flags.negotiated = true; }, choices: () => [{ text: '进入中期', next: 'mid_start' }] },
+  y5_negotiate: { text: () => `你谈了条件，也花了点银子铺路。对方有些意外，最终同意了部分。你得到更好的住处和一点自主权。`, effect: (s) => { s.gold += 10; s.favor += 4; s.relations.empress += 5; s.flags.negotiated = true; }, choices: () => [{ text: '进入中期', next: 'mid_start' }] },
   mid_start: {
     text: () => `时间到了入宫第八到第十二年。\n\n你已经不再是新人。位份、人脉、敌人，都开始清楚起来。这一阶段，你得想清楚自己到底要什么。`,
     effect: (s) => { s.year = 9; s.age = 24; s.phase = 'mid'; },
@@ -624,11 +497,11 @@ const EVENTS = {
       { text: '把最后的力气用在保护某人或某事上', next: 'end_protect' }
     ]
   },
-  end_leave_prep: { text: () => `你开始收拾退路。银子、关系、可能的去处……每一步都要小心，不能让人看出你想走。有人成功了，有人在最后一步功亏一篑。`, effect: (s) => { s.flags.wantLeave = true; }, choices: () => [{ text: '最终', next: 'end_check' }] },
-  end_protect: { text: () => `你把力气放在了「保护」上。或许是一个孩子，或许是一个还愿意真心待你的人，或许只是某段不被承认的情分。在这座宫里，能护住什么，本身就是一种结果。`, effect: (s) => { s.flags.protector = true; s.relations.sisterA += 11; }, choices: () => [{ text: '最终', next: 'end_check' }] },
+  end_leave_prep: { text: () => `你开始收拾退路。银子、关系、可能的去处……每一步都要小心，不能让人看出你想走。`, effect: (s) => { s.flags.wantLeave = true; }, choices: () => [{ text: '最终', next: 'end_check' }] },
+  end_protect: { text: () => `你把力气放在了「保护」上。或许是一个孩子，或许是一个还愿意真心待你的人。在这座宫里，能护住什么，本身就是一种结果。`, effect: (s) => { s.flags.protector = true; s.relations.sisterA += 11; }, choices: () => [{ text: '最终', next: 'end_check' }] },
   end_check: { text: () => `岁月走到了这一刻。你回望来时的路，那些选择、那些沉默、那些赌上的和放弃的，都成了现在的你。`, choices: () => [{ text: '看看此生如何', next: 'do_ending' }] },
   ending_escape: {
-    text: () => `你成功躲开了被送进宫的命运。\n\n之后的人生和红墙再无交集。你过着普通人的日子，有欢喜也有平淡。有人羡慕你躲过了深宫，有人觉得你错过了什么。只有你自己清楚，那一晚的决定值不值得。`,
+    text: () => `你成功躲开了被送进宫的命运。\n\n之后的人生和红墙再无交集。你过着普通人的日子，有欢喜也有平淡。`,
     choices: () => [{ text: '结束', next: 'show_ending_escape' }]
   }
 };
@@ -638,7 +511,7 @@ function playEvent(id) {
   if (!ev) { calculateEnding(); return; }
   if (ev.effect) ev.effect(state);
   if (id === 'show_ending_escape') {
-    showEnding({ title: '宫外余生', rank: '从未入宫', text: '你没有踏进那座红墙。你的人生在别处展开。没有位份，也没有那些枷锁。', percent: 11 });
+    showEnding({ title: '宫外余生', rank: '从未入宫', text: '你没有踏进那座红墙。人生在别处展开。', percent: 11 });
     return;
   }
   if (id === 'do_ending') { calculateEnding(); return; }
@@ -662,25 +535,15 @@ function playEvent(id) {
 function calculateEnding() {
   const s = state;
   let title = '', rank = s.rank, text = '', percent = 45;
-  if (s.flags.escaped) {
-    title = '宫外余生'; rank = '从未入宫'; text = '你没有踏进那座红墙。人生在别处展开，没有位份，也没有那些枷锁。'; percent = 11;
-  } else if (s.flags.wantLeave && s.gold >= 110 && s.health >= 55) {
-    title = '出宫开店'; rank = '自由人'; text = '你带着积蓄离开了皇宫，在京城开了家不大的店。宫里的旧人偶尔会来坐坐，赊账的、叙旧的都有。你终于能睡个整觉了。'; percent = 24;
-  } else if (s.flags.ambitious && s.favor >= 42 && s.attrs.气场 >= 4) {
-    title = '权倾后宫'; rank = (s.rank === '嫔' || s.favor >= 55) ? '贵妃' : '昭仪'; text = '你走到了自己能走的最高处。恩宠和权势交织，也带来无尽的算计。你赢了很多，也失去了一些。到最后，你已经不太分得清哪些是真心，哪些是必要。'; percent = 86;
-  } else if (s.flags.plotter && s.attrs.心计 >= 6 && s.relations.eunuch >= 14) {
-    title = '影中执棋'; rank = '无封号 · 有实权'; text = '你没有挂上最高的位份，却让很多决定经过你的手。有人怕你，有人用你，有人到死都不知道自己输在哪里。你活成了后宫里最安静的那种危险。'; percent = 92;
-  } else if (s.flags.protector && s.relations.sisterA >= 12) {
-    title = '护得一人'; rank = s.rank; text = '你没能改变整座宫，却护住了自己想护的人。在别人看来或许微不足道，对你而言已经足够。'; percent = 61;
-  } else if (s.flags.loveFocus && (s.relations.emperor >= 18 || s.relations.guard >= 14)) {
-    title = '情深缘浅'; rank = s.rank; text = '你把心给了某个人。有回报，也有代价。到最后你仍觉得，那段时光是真的。即使它从未被写进任何史书。'; percent = 47;
-  } else if (s.flags.safe && s.gold >= 90) {
-    title = '安稳余生'; rank = s.rank; text = '你没有大起大落。银两够用，身体还撑得住，仇家不多。平淡，却也是一种本事。很多人想要这样都要不到。'; percent = 53;
-  } else if (s.favor <= 0 && s.health < 48) {
-    title = '冷宫余年'; rank = '被遗忘的人'; text = '你被留在角落里。病痛和寂寞成了日常。有人来看过你一次，然后就再也没有。你最终以很低的姿态，结束了在宫中的岁月。'; percent = 16;
-  } else {
-    title = '宫中寻常'; rank = s.rank; text = '你不拔尖，也不垫底。活过了很多年，见过很多事。回望时说不上大成功，也说不上大失败。这大概就是大多数人的后宫人生。'; percent = 38;
-  }
+  if (s.flags.escaped) { title = '宫外余生'; rank = '从未入宫'; text = '你没有踏进那座红墙。人生在别处展开。'; percent = 11; }
+  else if (s.flags.wantLeave && s.gold >= 110 && s.health >= 55) { title = '出宫开店'; rank = '自由人'; text = '你带着积蓄离开了皇宫，在京城开了家不大的店。宫里的旧人偶尔会来。你终于能睡个整觉了。'; percent = 24; }
+  else if (s.flags.ambitious && s.favor >= 42 && s.attrs.气场 >= 4) { title = '权倾后宫'; rank = (s.rank === '嫔' || s.favor >= 55) ? '贵妃' : '昭仪'; text = '你走到了自己能走的最高处。恩宠和权势交织，也带来无尽的算计。'; percent = 86; }
+  else if (s.flags.plotter && s.attrs.心计 >= 6 && s.relations.eunuch >= 14) { title = '影中执棋'; rank = '无封号 · 有实权'; text = '你没有挂上最高的位份，却让很多决定经过你的手。你活成了后宫里最安静的那种危险。'; percent = 92; }
+  else if (s.flags.protector && s.relations.sisterA >= 12) { title = '护得一人'; rank = s.rank; text = '你没能改变整座宫，却护住了自己想护的人。'; percent = 61; }
+  else if (s.flags.loveFocus && (s.relations.emperor >= 18 || s.relations.guard >= 14)) { title = '情深缘浅'; rank = s.rank; text = '你把心给了某个人。有回报，也有代价。到最后你仍觉得那段时光是真的。'; percent = 47; }
+  else if (s.flags.safe && s.gold >= 90) { title = '安稳余生'; rank = s.rank; text = '你没有大起大落。银两够用，身体还撑得住。平淡，却也是一种本事。'; percent = 53; }
+  else if (s.favor <= 0 && s.health < 48) { title = '冷宫余年'; rank = '被遗忘的人'; text = '你被留在角落里。病痛和寂寞成了日常。'; percent = 16; }
+  else { title = '宫中寻常'; rank = s.rank; text = '你不拔尖，也不垫底。活过了很多年，见过很多事。'; percent = 38; }
   if (s.attrs.体质 >= 5) percent += 4;
   if (s.flags.framed) percent -= 6;
   percent = Math.min(97, Math.max(8, percent));
@@ -691,18 +554,11 @@ function showEnding({ title, rank, text, percent }) {
   document.getElementById('ending-title').textContent = title;
   document.getElementById('ending-rank').textContent = `最终：${rank} · 活了 ${state.year} 年 · 超越 ${percent}% 的人`;
   document.getElementById('ending-text').textContent = text;
-  document.getElementById('ending-stats').innerHTML = `出身：${state.identity.name}<br>
-    美貌 ${state.attrs.美貌} · 心计 ${state.attrs.心计} · 才学 ${state.attrs.才学}<br>
-    胆识 ${state.attrs.胆识} · 体质 ${state.attrs.体质} · 气场 ${state.attrs.气场}<br>
-    恩宠 ${state.favor} · 银两 ${state.gold} · 健康 ${state.health}`;
+  document.getElementById('ending-stats').innerHTML = `出身：${state.identity.name}<br>美貌 ${state.attrs.美貌} · 心计 ${state.attrs.心计} · 才学 ${state.attrs.才学}<br>胆识 ${state.attrs.胆识} · 体质 ${state.attrs.体质} · 气场 ${state.attrs.气场}<br>恩宠 ${state.favor} · 银两 ${state.gold} · 健康 ${state.health}`;
   showScreen('ending-screen');
 }
 
-function saveGame() {
-  localStorage.setItem('suki_save', JSON.stringify(state));
-  alert('已存档');
-}
-
+function saveGame() { localStorage.setItem('suki_save', JSON.stringify(state)); alert('已存档'); }
 function loadGame() {
   const raw = localStorage.getItem('suki_save');
   if (!raw) return;
