@@ -6,7 +6,6 @@
 <title>素栖·Suki</title>
 <style>
   @import url('https://fonts.googleapis.com/css2?family=ZCOOL+XiaoWei&family=Noto+Sans+SC:wght@400;500&display=swap');
-
   :root {
     --bg: #e4d9c8;
     --paper: #f9f3e9;
@@ -16,30 +15,24 @@
     --line: #cbb99a;
     --shadow: rgba(58,47,36,0.09);
   }
-
   * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
   html, body { touch-action: manipulation; overscroll-behavior: none; }
-
   body {
     font-family: 'Noto Sans SC', 'PingFang SC', sans-serif;
     background-color: var(--bg);
-    background-image:
-      url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23b89a6e' fill-opacity='0.07'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23b89a6e' fill-opacity='0.07'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
     color: var(--ink);
     min-height: 100vh;
     line-height: 1.7;
     font-size: 16px;
   }
-
-  .screen { display: none; min-height: 100vh; padding: 12px 12px 28px; max-width: 460px; margin: 0 auto; }
+  .screen { display: none; min-height: 100vh; padding: 16px 14px 32px; max-width: 420px; margin: 0 auto; }
   .screen.active { display: block; }
-
-  #title-screen { text-align: center; padding-top: 10vh; }
+  #title-screen { text-align: center; padding-top: 12vh; }
   .title-deco { color: var(--accent); font-size: 1rem; letter-spacing: 0.6em; margin-bottom: 8px; opacity: 0.6; }
   .title-main { font-family: 'ZCOOL XiaoWei', serif; font-size: 2.25rem; letter-spacing: 0.18em; }
   .title-sub { margin-top: 4px; font-size: 0.7rem; color: var(--ink2); letter-spacing: 0.4em; }
   .title-desc { margin: 22px 4px 30px; color: var(--ink2); font-size: 0.9rem; line-height: 1.95; }
-
   .btn {
     display: block; width: 100%; padding: 12px 14px; margin: 8px 0;
     border: 1px solid var(--line); background: var(--paper); color: var(--ink);
@@ -47,34 +40,19 @@
     box-shadow: 0 2px 5px var(--shadow);
   }
   .btn:active { background: #f0e8d8; }
-  .btn.primary {
-    background: linear-gradient(180deg, #f2ead8, #e8dfc6);
-    border-color: #c4a882; color: var(--accent); font-weight: 500;
-  }
+  .btn.primary { background: linear-gradient(180deg, #f2ead8, #e8dfc6); border-color: #c4a882; color: var(--accent); font-weight: 500; }
   .btn.small { display: inline-block; width: auto; padding: 6px 12px; font-size: 0.82rem; margin: 3px; }
-
   .card {
-    background: var(--paper);
-    border: 1px solid var(--line);
-    border-radius: 10px;
-    padding: 14px 13px;
-    margin: 10px 0;
-    box-shadow: 0 3px 10px var(--shadow);
+    background: var(--paper); border: 1px solid var(--line); border-radius: 10px;
+    padding: 16px 15px; margin: 12px 0; box-shadow: 0 3px 10px var(--shadow);
   }
   .card h3 { font-family: 'ZCOOL XiaoWei', serif; color: var(--accent); font-size: 1.05rem; margin-bottom: 4px; }
-
-  /* ===== 精简状态栏 ===== */
   #status-bar {
     position: sticky; top: 0; z-index: 50;
-    background: rgba(228,217,200,0.95);
-    backdrop-filter: blur(8px);
-    border-bottom: 1px solid var(--line);
-    padding: 8px 10px;
+    background: rgba(228,217,200,0.95); backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line); padding: 8px 10px;
   }
-  .st-row1 {
-    display: flex; justify-content: space-between; align-items: center;
-    font-size: 0.8rem; color: var(--ink2); margin-bottom: 5px;
-  }
+  .st-row1 { display: flex; justify-content: space-between; align-items: center; font-size: 0.8rem; color: var(--ink2); margin-bottom: 5px; }
   .st-row1 b { color: var(--ink); font-weight: 500; }
   .st-row2 { display: flex; gap: 10px; }
   .st-bar { flex: 1; }
@@ -83,29 +61,14 @@
   .st-fill { height: 100%; border-radius: 3px; transition: width 0.3s; }
   .f-favor { background: #a86b6b; }
   .f-health { background: #6d8f6a; }
-
-  /* 属性面板（默认收起） */
-  .attr-panel {
-    margin-top: 6px;
-    padding-top: 6px;
-    border-top: 1px dashed rgba(155,120,80,0.25);
-    display: none;
-  }
+  .attr-panel { margin-top: 6px; padding-top: 6px; border-top: 1px dashed rgba(155,120,80,0.25); display: none; }
   .attr-panel.open { display: block; }
-  .attr-toggle {
-    font-size: 0.72rem; color: var(--accent); text-align: center;
-    padding: 3px 0 0; cursor: pointer; user-select: none;
-  }
-  .ab-grid {
-    display: grid; grid-template-columns: 1fr 1fr 1fr;
-    gap: 5px 8px; margin-top: 4px;
-  }
+  .attr-toggle { font-size: 0.72rem; color: var(--accent); text-align: center; padding: 3px 0 0; cursor: pointer; user-select: none; }
+  .ab-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 5px 8px; margin-top: 4px; }
   .ab-name { font-size: 0.65rem; color: var(--ink2); }
   .ab-track { height: 4px; background: #d5cbb6; border-radius: 2px; overflow: hidden; margin-top: 1px; }
   .ab-fill { height: 100%; background: linear-gradient(90deg, #c4a882, var(--accent)); border-radius: 2px; }
-
   .story { font-size: 0.95rem; line-height: 1.9; white-space: pre-wrap; }
-
   .choice-btn {
     display: block; width: 100%; text-align: left; padding: 11px 13px; margin: 7px 0;
     background: #f5efe3; border: 1px solid var(--line); border-radius: 8px;
@@ -113,7 +76,6 @@
     line-height: 1.5; box-shadow: 0 1px 3px var(--shadow);
   }
   .choice-btn:active { background: #ebe3d0; border-color: #c4a882; }
-
   .attr-row { padding: 8px 0; border-bottom: 1px solid #e5dcc8; }
   .attr-row:last-child { border-bottom: none; }
   .attr-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 3px; }
@@ -122,10 +84,8 @@
   .attr-track { height: 5px; background: #d5cbb6; border-radius: 3px; overflow: hidden; }
   .attr-fill { height: 100%; background: linear-gradient(90deg, #c4a882, var(--accent)); border-radius: 3px; }
   .points-left { text-align: center; color: var(--accent); margin: 2px 0 10px; font-size: 0.9rem; }
-
   .ending-title { font-family: 'ZCOOL XiaoWei', serif; font-size: 1.45rem; color: var(--accent); text-align: center; margin: 10px 0 3px; }
   .ending-rank { text-align: center; color: var(--ink2); font-size: 0.84rem; margin-bottom: 14px; }
-
   .center { text-align: center; }
   .mt { margin-top: 14px; }
   .small { font-size: 0.78rem; color: var(--ink2); }
@@ -133,7 +93,6 @@
 </style>
 </head>
 <body>
-
 <div id="title-screen" class="screen active">
   <div class="title-deco">◆</div>
   <div class="title-main">素栖·Suki</div>
@@ -146,13 +105,11 @@
   <button class="btn primary" onclick="startNewGame()">开始</button>
   <button class="btn" id="load-btn" style="display:none" onclick="loadGame()">继续上次</button>
 </div>
-
 <div id="identity-screen" class="screen">
   <h2 style="color:var(--accent);text-align:center;margin-bottom:4px;font-family:'ZCOOL XiaoWei',serif">你的出身</h2>
   <p class="hint">不同出身会带来不同的起点和入宫契机</p>
   <div id="identity-list"></div>
 </div>
-
 <div id="attr-screen" class="screen">
   <h2 style="color:var(--accent);text-align:center;margin-bottom:4px;font-family:'ZCOOL XiaoWei',serif">微调资质</h2>
   <p class="hint">出身已有基础，你还可以微调 6 点</p>
@@ -161,7 +118,6 @@
   <button class="btn primary" onclick="confirmAttributes()">就这样吧</button>
   <button class="btn" onclick="showScreen('identity-screen')">返回</button>
 </div>
-
 <div id="game-screen" class="screen">
   <div id="status-bar"></div>
   <div class="card" style="margin-top:10px">
@@ -174,7 +130,6 @@
     <button class="btn small" onclick="if(confirm('确定回标题吗？没存档的进度会丢')) showScreen('title-screen')">回标题</button>
   </div>
 </div>
-
 <div id="ending-screen" class="screen">
   <div class="ending-title" id="ending-title"></div>
   <div class="ending-rank" id="ending-rank"></div>
@@ -182,7 +137,6 @@
   <div class="card"><h3>此生概览</h3><div id="ending-stats" class="small"></div></div>
   <button class="btn primary" onclick="showScreen('title-screen')">再来一次</button>
 </div>
-
 <script>
 const IDENTITIES = [
   { id: 'minnu', name: '民女', desc: '家里没什么背景，父母都是普通人。进宫最难，也最不起眼。', base: { 美貌: 3, 心计: 3, 才学: 2, 胆识: 3, 体质: 4, 气场: 2 }, gold: 8 },
@@ -191,7 +145,6 @@ const IDENTITIES = [
   { id: 'wu', name: '武将之女', desc: '从小在军营边上长大，性子直，胆子大，进了后宫反而显得格格不入。', base: { 美貌: 2, 心计: 2, 才学: 2, 胆识: 5, 体质: 4, 气场: 3 }, gold: 18 },
   { id: 'shu', name: '书香门第之女', desc: '家里世代读书，知书识礼。进宫后反而更容易被人觉得「太正经」。', base: { 美貌: 3, 心计: 3, 才学: 5, 胆识: 2, 体质: 2, 气场: 3 }, gold: 20 }
 ];
-
 const ATTRS = [
   { key: '美貌', tip: '影响被注意到的机会' },
   { key: '心计', tip: '影响算计与信息判断' },
@@ -200,7 +153,6 @@ const ATTRS = [
   { key: '体质', tip: '影响身体扛不扛得住' },
   { key: '气场', tip: '影响压人和话语权' }
 ];
-
 let state = null;
 const ADJUST_POINTS = 6;
 let attrOpen = false;
@@ -211,24 +163,17 @@ function defaultState() {
     flags: {}, relations: { emperor: 0, empress: 0, sisterA: 0, guard: 0, eunuch: 0 }, phase: 'outside'
   };
 }
-
 function showScreen(id) {
   document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
   document.getElementById(id).classList.add('active');
   if (id === 'title-screen') document.getElementById('load-btn').style.display = localStorage.getItem('suki_save') ? 'block' : 'none';
 }
-
-function toggleAttr() {
-  attrOpen = !attrOpen;
-  updateStatus();
-}
-
+function toggleAttr() { attrOpen = !attrOpen; updateStatus(); }
 function updateStatus() {
   const s = state;
   const favorPct = Math.min(100, Math.max(0, (s.favor + 15) / 70 * 100));
   const healthPct = Math.min(100, Math.max(0, s.health));
   const ab = (k) => Math.min(100, (s.attrs[k] || 1) * 10);
-
   document.getElementById('status-bar').innerHTML = `
     <div class="st-row1">
       <span>第 <b>${s.year}</b> 年 · <b>${s.age}</b> 岁</span>
@@ -255,10 +200,8 @@ function updateStatus() {
         <div><div class="ab-name">体质</div><div class="ab-track"><div class="ab-fill" style="width:${ab('体质')}%"></div></div></div>
         <div><div class="ab-name">气场</div><div class="ab-track"><div class="ab-fill" style="width:${ab('气场')}%"></div></div></div>
       </div>
-    </div>
-  `;
+    </div>`;
 }
-
 function startNewGame() {
   state = defaultState();
   attrOpen = false;
@@ -266,11 +209,9 @@ function startNewGame() {
     <div class="card" style="cursor:pointer" onclick="selectIdentity('${id.id}')">
       <h3>${id.name}</h3>
       <p class="small">${id.desc}</p>
-    </div>
-  `).join('');
+    </div>`).join('');
   showScreen('identity-screen');
 }
-
 function selectIdentity(id) {
   const ident = IDENTITIES.find(i => i.id === id);
   state.identity = ident;
@@ -279,7 +220,6 @@ function selectIdentity(id) {
   renderAttributes();
   showScreen('attr-screen');
 }
-
 function renderAttributes() {
   const baseSum = Object.values(state.identity.base).reduce((a,b) => a+b, 0);
   const currentSum = Object.values(state.attrs).reduce((a,b) => a+b, 0);
@@ -289,21 +229,18 @@ function renderAttributes() {
   document.getElementById('attr-list').innerHTML = ATTRS.map(a => {
     const base = state.identity.base[a.key];
     const cur = state.attrs[a.key];
-    return `
-      <div class="attr-row">
-        <div class="attr-head">
-          <div class="attr-name">${a.key}<span class="small"> · ${a.tip}</span></div>
-          <div class="attr-ctrl">
-            <button class="btn small" onclick="changeAttr('${a.key}',-1)" ${cur <= base ? 'disabled' : ''}>−</button>
-            <button class="btn small" onclick="changeAttr('${a.key}',1)" ${left <= 0 ? 'disabled' : ''}>＋</button>
-          </div>
+    return `<div class="attr-row">
+      <div class="attr-head">
+        <div class="attr-name">${a.key}<span class="small"> · ${a.tip}</span></div>
+        <div class="attr-ctrl">
+          <button class="btn small" onclick="changeAttr('${a.key}',-1)" ${cur <= base ? 'disabled' : ''}>−</button>
+          <button class="btn small" onclick="changeAttr('${a.key}',1)" ${left <= 0 ? 'disabled' : ''}>＋</button>
         </div>
-        <div class="attr-track"><div class="attr-fill" style="width:${Math.min(100,cur*10)}%"></div></div>
       </div>
-    `;
+      <div class="attr-track"><div class="attr-fill" style="width:${Math.min(100,cur*10)}%"></div></div>
+    </div>`;
   }).join('');
 }
-
 function changeAttr(key, delta) {
   const base = state.identity.base[key];
   const baseSum = Object.values(state.identity.base).reduce((a,b) => a+b, 0);
@@ -314,7 +251,6 @@ function changeAttr(key, delta) {
   state.attrs[key] += delta;
   renderAttributes();
 }
-
 function confirmAttributes() {
   state.phase = 'outside';
   showScreen('game-screen');
@@ -323,15 +259,31 @@ function confirmAttributes() {
 
 const EVENTS = {
   outside_start: {
-    text: (s) => `你今年十六岁，是${s.identity.name}。\n\n京里开始传选秀的风声。有人当回事，有人只当笑话听。你呢？`,
-    choices: (s) => [
-      { text: '主动去报名，搏一把', next: 'enter_select' },
-      { text: '不想掺和，该干嘛干嘛', next: 'outside_refuse' },
-      { text: '先打听清楚再决定', next: 'outside_inquire', cond: () => s.attrs.心计 >= 4 || s.attrs.才学 >= 4 }
-    ]
+    text: (s) => {
+      const id = s.identity.id;
+      if (id === 'shang') return `你今年十六岁，是商贾之女。家里做点买卖，日子不算差。\n\n京里开始传选秀的风声。有人说这是机会，有人说这是坑。你父母也有点犹豫。`;
+      if (id === 'guan') return `你今年十六岁，是没落官宦之女。祖上的光环早散了，但家里还留着一点旧规矩。\n\n选秀的消息传来，有人劝你去碰碰运气，也有人说「我们这种人家，进了宫也只是垫脚石」。`;
+      if (id === 'wu') return `你今年十六岁，是武将之女。从小在军营边上长大，性子直，力气也比普通姑娘大。\n\n选秀的风声传到军中，有人笑你「进宫干什么，去打人吗」。你自己倒还没想清楚。`;
+      if (id === 'shu') return `你今年十六岁，是书香门第之女。家里世代读书，你也识得不少字。\n\n选秀的消息传来，父亲沉默了很久。母亲说「进宫的女人，有几个落得好的」。`;
+      return `你今年十六岁，是民女。家里没什么背景，父母都是普通人。\n\n京里开始传选秀的风声。有人当回事，有人只当笑话听。你呢？`;
+    },
+    choices: (s) => {
+      const base = [
+        { text: '主动去报名，搏一把', next: 'enter_select' },
+        { text: '不想掺和，该干嘛干嘛', next: 'outside_refuse' }
+      ];
+      if (s.attrs.心计 >= 4 || s.attrs.才学 >= 4) base.push({ text: '先打听清楚再决定', next: 'outside_inquire' });
+      if (s.identity.id === 'shang' && s.gold >= 30) base.push({ text: '用家里的关系，看看能不能走捷径', next: 'enter_money' });
+      if (s.identity.id === 'wu') base.push({ text: '干脆跟家里人说，我不想进宫', next: 'outside_refuse' });
+      return base;
+    }
   },
   outside_refuse: {
-    text: () => `你没去凑那个热闹。\n\n日子过了半年，变故还是找上门来——有人盯上了你，或者家里出了点事。总之，宫门朝你打开了，不是你自己推的。`,
+    text: (s) => {
+      if (s.identity.id === 'wu') return `你明确表示不想进宫。家里人起初也不强求。\n\n可过了半年，上面来了人，说「武将之女，进宫也是一种表态」。你最终还是被带走了。`;
+      if (s.identity.id === 'shang') return `你没去凑热闹。日子过了半年，突然有人上门，说是某位官员的人，指名要你。\n\n父母挡不住，你被送了进去。`;
+      return `你没去凑那个热闹。\n\n日子过了半年，变故还是找上门来——有人盯上了你，或者家里出了点事。总之，宫门朝你打开了，不是你自己推的。`;
+    },
     choices: () => [
       { text: '认了，被带进去', next: 'enter_forced' },
       { text: '挣扎一下，看能不能跑掉', next: 'escape_attempt' }
@@ -345,13 +297,25 @@ const EVENTS = {
       { text: '还是算了', next: 'outside_refuse' }
     ]
   },
+  enter_money: {
+    text: () => `你用家里的银钱和关系，走了一条不那么正规的路。\n\n进宫那天，你被直接安排成了答应，比普通宫女起点高一点，却也多了一层说不清的人情债。`,
+    effect: (s) => { s.rank = '答应'; s.phase = 'early'; s.favor = 4; s.gold -= 20; s.year = 1; s.flags.boughtIn = true; },
+    choices: () => [{ text: '开始宫中的日子', next: 'year1' }]
+  },
   enter_select: {
-    text: () => `你被选进了宫。\n\n入宫那天刚下过雪，红墙看起来比想象中更安静。你被分到最低的一档，从宫女做起。`,
+    text: (s) => {
+      if (s.identity.id === 'shu') return `你被选进了宫。\n\n入宫那天刚下过雪，红墙安静得过分。有人听说你识字，多看了两眼。你被分到抄写相关的差事，从宫女做起。`;
+      if (s.identity.id === 'wu') return `你被选进了宫。\n\n入宫那天，你比其他姑娘站得更直。有人笑你「像个兵」。你被分到最低的一档，从宫女做起。`;
+      return `你被选进了宫。\n\n入宫那天刚下过雪，红墙看起来比想象中更安静。你被分到最低的一档，从宫女做起。`;
+    },
     effect: (s) => { s.rank = '宫女'; s.phase = 'early'; s.year = 1; s.age = 16; },
-    choices: () => [{ text: '开始吧', next: 'year1' }]
+    choices: () => [{ text: '开始宫中的日子', next: 'year1' }]
   },
   enter_forced: {
-    text: () => `你最终还是进了宫门。\n\n没有选秀的体面，只有冷眼。你被塞进最不起眼的地方，干最杂的活。`,
+    text: (s) => {
+      if (s.identity.id === 'guan') return `你最终还是进了宫门。\n\n没有选秀的体面，只有冷眼。有人认出你祖上的姓氏，语气里带着一点「可惜」。你被塞进最不起眼的地方，干最杂的活。`;
+      return `你最终还是进了宫门。\n\n没有选秀的体面，只有冷眼。你被塞进最不起眼的地方，干最杂的活。`;
+    },
     effect: (s) => { s.rank = '杂役宫女'; s.phase = 'early'; s.favor = -6; s.year = 1; },
     choices: () => [{ text: '咬牙过', next: 'year1' }]
   },
@@ -371,71 +335,129 @@ const EVENTS = {
     choices: (s) => s.flags.escaped ? [{ text: '看看结局', next: 'ending_escape' }] : [{ text: '进宫', next: 'year1' }]
   },
   year1: {
-    text: () => `入宫第一年。\n\n你住在偏院，每天就是洒扫、传话、听训。有人教你规矩，有人等着看你出丑。你很快就明白，在这里活着本身就是一门手艺。`,
-    choices: (s) => [
-      { text: '低头做事，尽量不惹事', next: 'y1_low', effect: (st) => { st.relations.eunuch += 4; st.flags.lowkey = true; st.attrs.心计 = Math.min(10, st.attrs.心计 + 1); } },
-      { text: '多看多记，摸清谁是谁', next: 'y1_observe', effect: (st) => { st.flags.observant = true; st.attrs.心计 = Math.min(10, st.attrs.心计 + 1); } },
-      { text: '找机会让上面的人看见自己', next: 'y1_show', cond: () => s.attrs.美貌 >= 4 || s.attrs.才学 >= 4, effect: (st) => { st.attrs.气场 = Math.min(10, st.attrs.气场 + 1); } }
-    ]
+    text: (s) => {
+      let t = `入宫第一年。\n\n`;
+      if (s.rank === '杂役宫女') t += `你住在最偏的院子，干最脏的活。有人教你规矩，有人等着看你出丑。`;
+      else if (s.rank === '答应') t += `你住的地方比普通宫女好一点，但规矩更严。你很快就明白，这里活着本身就是一门手艺。`;
+      else t += `你住在偏院，每天就是洒扫、传话、听训。有人教你规矩，有人等着看你出丑。`;
+      return t;
+    },
+    choices: (s) => {
+      const opts = [
+        { text: '低头做事，尽量不惹事', next: 'y1_result', effect: (st) => { st.relations.eunuch += 4; st.flags.lowkey = true; st.attrs.心计 = Math.min(10, st.attrs.心计 + 1); st.flags.y1 = 'low'; } },
+        { text: '多看多记，摸清谁是谁', next: 'y1_result', effect: (st) => { st.flags.observant = true; st.attrs.心计 = Math.min(10, st.attrs.心计 + 1); st.flags.y1 = 'observe'; } }
+      ];
+      if (s.attrs.美貌 >= 4 || s.attrs.才学 >= 4) opts.push({ text: '找机会让上面的人看见自己', next: 'y1_result', effect: (st) => { st.attrs.气场 = Math.min(10, st.attrs.气场 + 1); st.flags.y1 = 'show'; } });
+      if (s.identity.id === 'wu' && s.attrs.胆识 >= 4) opts.push({ text: '有人欺负你时，直接还手', next: 'y1_result', effect: (st) => { st.attrs.胆识 = Math.min(10, st.attrs.胆识 + 1); st.flags.y1 = 'fight'; st.favor -= 2; } });
+      return opts;
+    }
   },
-  y1_low: { text: () => `你选了最稳的路。日子平淡，也少了些刀口。偶尔有老宫女指点你两句，你都记着。`, choices: () => [{ text: '到第二年', next: 'year2' }] },
-  y1_observe: { text: () => `你开始留心。谁爱告状，谁真正有用，谁只是嘴上厉害。这些东西暂时用不上，但你觉得心里有底。`, choices: () => [{ text: '到第二年', next: 'year2' }] },
-  y1_show: {
-    text: (s) => s.attrs.美貌 >= 5 ? `有一次你被上层看见了。有人说「眉眼还干净」。消息传上去，你开始被叫去帮忙传话，偶尔能见到更高的人。` : `你露了一手才学，被安排去抄写文书。虽是小事，却让你离「有用」近了一步。`,
-    effect: (s) => { s.favor += 4; s.relations.emperor += 3; },
-    choices: () => [{ text: '到第二年', next: 'year2' }]
+  y1_result: {
+    text: (s) => {
+      if (s.flags.y1 === 'low') return `你选了最稳的路。日子平淡，也少了些刀口。偶尔有老宫女指点你两句，你都记着。\n\n第二年很快就到了。`;
+      if (s.flags.y1 === 'observe') return `你开始留心。谁爱告状，谁真正有用，谁只是嘴上厉害。这些东西暂时用不上，但你觉得心里有底。\n\n第二年很快就到了。`;
+      if (s.flags.y1 === 'show') {
+        return s.attrs.美貌 >= 5
+          ? `有一次你被上层看见了。有人说「眉眼还干净」。消息传上去，你开始被叫去帮忙传话，偶尔能见到更高的人。\n\n第二年很快就到了。`
+          : `你露了一手才学，被安排去抄写文书。虽是小事，却让你离「有用」近了一步。\n\n第二年很快就到了。`;
+      }
+      if (s.flags.y1 === 'fight') return `你还了手。对方吃了亏，以后不太敢再当面欺负你，但也有人说你「太冲」。\n\n第二年很快就到了。`;
+      return `日子一天天过去。\n\n第二年很快就到了。`;
+    },
+    effect: (s) => {
+      if (s.flags.y1 === 'show') { s.favor += 4; s.relations.emperor += 3; }
+      s.year = 2; s.age = 17;
+    },
+    choices: () => [{ text: '继续', next: 'year2' }]
   },
   year2: {
     text: () => `第二年，宫里进了新人，也走了些人。\n\n你被派去做更贴近主子的差事。有一次，你听见两位主子在说「新宠」的事。`,
-    choices: () => [
-      { text: '当没听见，继续干活', next: 'y2_ignore' },
-      { text: '记下来，说不定以后用得上', next: 'y2_remember', effect: (st) => { st.attrs.心计 = Math.min(10, st.attrs.心计 + 1); } },
-      { text: '故意让其中一人知道你听到了', next: 'y2_test', cond: (s) => s.attrs.胆识 >= 4, effect: (st) => { st.attrs.胆识 = Math.min(10, st.attrs.胆识 + 1); } }
-    ]
+    choices: (s) => {
+      const opts = [
+        { text: '当没听见，继续干活', next: 'y2_result', effect: (st) => { st.flags.y2 = 'ignore'; } },
+        { text: '记下来，说不定以后用得上', next: 'y2_result', effect: (st) => { st.attrs.心计 = Math.min(10, st.attrs.心计 + 1); st.flags.y2 = 'remember'; st.flags.info1 = true; st.relations.eunuch += 3; } }
+      ];
+      if (s.attrs.胆识 >= 4) opts.push({ text: '故意让其中一人知道你听到了', next: 'y2_result', effect: (st) => { st.attrs.胆识 = Math.min(10, st.attrs.胆识 + 1); st.flags.y2 = 'test'; } });
+      return opts;
+    }
   },
-  y2_ignore: { text: () => `你当作耳旁风。有人说你懂事，有人说你没胆子。`, choices: () => [{ text: '到第三年', next: 'year3' }] },
-  y2_remember: { text: () => `你把话默默记下。后来某次，这段信息帮你避开了一场不必要的牵连。`, effect: (s) => { s.flags.info1 = true; s.relations.eunuch += 3; }, choices: () => [{ text: '到第三年', next: 'year3' }] },
-  y2_test: {
-    text: (s) => s.attrs.心计 >= 4 ? `你试探得刚好。对方意识到你「懂事」，反而对你多看了几眼。风险和机会一起上来了。` : `你的试探有点露骨。对方笑了笑，却把你记在了心里——不一定是好事。`,
-    effect: (s) => { s.favor += s.attrs.心计 >= 4 ? 5 : -3; s.relations.empress += s.attrs.心计 >= 4 ? 4 : -6; },
-    choices: () => [{ text: '到第三年', next: 'year3' }]
+  y2_result: {
+    text: (s) => {
+      if (s.flags.y2 === 'ignore') return `你当作耳旁风。有人说你懂事，有人说你没胆子。\n\n第三年很快就到了。`;
+      if (s.flags.y2 === 'remember') return `你把话默默记下。后来某次，这段信息帮你避开了一场不必要的牵连。\n\n第三年很快就到了。`;
+      if (s.flags.y2 === 'test') {
+        return s.attrs.心计 >= 4
+          ? `你试探得刚好。对方意识到你「懂事」，反而对你多看了几眼。风险和机会一起上来了。\n\n第三年很快就到了。`
+          : `你的试探有点露骨。对方笑了笑，却把你记在了心里——不一定是好事。\n\n第三年很快就到了。`;
+      }
+      return `日子继续往前走。\n\n第三年很快就到了。`;
+    },
+    effect: (s) => {
+      if (s.flags.y2 === 'test') {
+        s.favor += s.attrs.心计 >= 4 ? 5 : -3;
+        s.relations.empress += s.attrs.心计 >= 4 ? 4 : -6;
+      }
+      s.year = 3; s.age = 18;
+    },
+    choices: () => [{ text: '继续', next: 'year3' }]
   },
   year3: {
     text: () => `第三年。你已经不是最新的那批人了。\n\n这一年皇帝的巡幸路线偶尔会经过你这边。有人偷偷准备，有人装作无事。`,
-    choices: (s) => [
-      { text: '老老实实准备，不争', next: 'y3_safe' },
-      { text: '稍微准备一下，有机会就争取一面', next: 'y3_try' },
-      { text: '刻意避开，不想那么早被看见', next: 'y3_avoid', cond: () => s.flags.lowkey }
-    ]
+    choices: (s) => {
+      const opts = [
+        { text: '老老实实准备，不争', next: 'y3_result', effect: (st) => { st.flags.y3 = 'safe'; } },
+        { text: '稍微准备一下，有机会就争取一面', next: 'y3_result', effect: (st) => { st.flags.y3 = 'try'; } }
+      ];
+      if (s.flags.lowkey) opts.push({ text: '刻意避开，不想那么早被看见', next: 'y3_result', effect: (st) => { st.flags.y3 = 'avoid'; st.flags.cautious = true; } });
+      return opts;
+    }
   },
-  y3_safe: { text: () => `你按规矩做事。队伍过去了，你只是人群里的一个。安全，也平凡。`, choices: () => [{ text: '继续', next: 'year4' }] },
-  y3_try: {
+  y3_result: {
     text: (s) => {
-      const ok = s.attrs.美貌 + s.attrs.气场 + (s.favor > 0 ? 2 : 0) >= 8;
-      return ok ? `你被看见了。皇帝多看了你一眼，问了两句无关紧要的话。回去后有人通知你，以后可以跟着御前的差事。恩宠的种子发了点芽。` : `你努力了，但并没有被特别注意到。或者被注意到了，只是对方没表现出来。后宫的事总是难说。`;
+      if (s.flags.y3 === 'safe') return `你按规矩做事。队伍过去了，你只是人群里的一个。安全，也平凡。\n\n第四年很快就到了。`;
+      if (s.flags.y3 === 'try') {
+        const ok = s.attrs.美貌 + s.attrs.气场 + (s.favor > 0 ? 2 : 0) >= 8;
+        return ok
+          ? `你被看见了。皇帝多看了你一眼，问了两句无关紧要的话。回去后有人通知你，以后可以跟着御前的差事。恩宠的种子发了点芽。\n\n第四年很快就到了。`
+          : `你努力了，但并没有被特别注意到。或者被注意到了，只是对方没表现出来。后宫的事总是难说。\n\n第四年很快就到了。`;
+      }
+      if (s.flags.y3 === 'avoid') return `你刻意避开了。有人笑你没胆子，后来却有人想起：那时候你就知道什么该碰、什么不该碰。\n\n第四年很快就到了。`;
+      return `日子继续。\n\n第四年很快就到了。`;
     },
     effect: (s) => {
-      const ok = s.attrs.美貌 + s.attrs.气场 + (s.favor > 0 ? 2 : 0) >= 8;
-      if (ok) {
-        s.favor += 9; s.relations.emperor += 11;
-        if (s.rank === '宫女' || s.rank === '杂役宫女') s.rank = '答应';
-        s.flags.noticed = true; s.attrs.气场 = Math.min(10, s.attrs.气场 + 1);
+      if (s.flags.y3 === 'try') {
+        const ok = s.attrs.美貌 + s.attrs.气场 + (s.favor > 0 ? 2 : 0) >= 8;
+        if (ok) {
+          s.favor += 9; s.relations.emperor += 11;
+          if (s.rank === '宫女' || s.rank === '杂役宫女') s.rank = '答应';
+          s.flags.noticed = true; s.attrs.气场 = Math.min(10, s.attrs.气场 + 1);
+        }
       }
+      s.year = 4; s.age = 19;
     },
     choices: () => [{ text: '继续', next: 'year4' }]
   },
-  y3_avoid: { text: () => `你刻意避开了。有人笑你没胆子，后来却有人想起：那时候你就知道什么该碰、什么不该碰。`, effect: (s) => { s.flags.cautious = true; }, choices: () => [{ text: '继续', next: 'year4' }] },
   year4: {
     text: () => `第四年，宫里起了点风波。有位主子失宠，牵连出一串人。\n\n你被问到是否知情。`,
-    choices: (s) => [
-      { text: '一问三不知，先保自己', next: 'y4_deny' },
-      { text: '如实说自己知道的那点', next: 'y4_honest' },
-      { text: '借机把平时针对你的人扯进去', next: 'y4_frame', cond: () => s.attrs.心计 >= 5 && s.flags.observant, effect: (st) => { st.attrs.心计 = Math.min(10, st.attrs.心计 + 1); } }
-    ]
+    choices: (s) => {
+      const opts = [
+        { text: '一问三不知，先保自己', next: 'y4_result', effect: (st) => { st.flags.y4 = 'deny'; } },
+        { text: '如实说自己知道的那点', next: 'y4_result', effect: (st) => { st.flags.y4 = 'honest'; st.relations.eunuch += 5; st.relations.empress += 3; } }
+      ];
+      if (s.attrs.心计 >= 5 && s.flags.observant) opts.push({ text: '借机把平时针对你的人扯进去', next: 'y4_result', effect: (st) => { st.attrs.心计 = Math.min(10, st.attrs.心计 + 1); st.flags.y4 = 'frame'; st.flags.framed = true; st.relations.sisterA -= 14; st.favor += 2; } });
+      return opts;
+    }
   },
-  y4_deny: { text: () => `你咬定不知情。风暴过去，你没事。也有人因此觉得你「没什么用」。`, choices: () => [{ text: '到第五年', next: 'year5' }] },
-  y4_honest: { text: () => `你说了自己知道的。信息不多，但显得实在。有人因此多看了你一眼。`, effect: (s) => { s.relations.eunuch += 5; s.relations.empress += 3; }, choices: () => [{ text: '到第五年', next: 'year5' }] },
-  y4_frame: { text: () => `你借力打力，把矛头引向了另一个人。对方倒了霉，你暂时安全，也多了一层仇。后宫里这种事，不会被彻底忘掉。`, effect: (s) => { s.flags.framed = true; s.relations.sisterA -= 14; s.favor += 2; }, choices: () => [{ text: '到第五年', next: 'year5' }] },
+  y4_result: {
+    text: (s) => {
+      if (s.flags.y4 === 'deny') return `你咬定不知情。风暴过去，你没事。也有人因此觉得你「没什么用」。\n\n第五年很快就到了。`;
+      if (s.flags.y4 === 'honest') return `你说了自己知道的。信息不多，但显得实在。有人因此多看了你一眼。\n\n第五年很快就到了。`;
+      if (s.flags.y4 === 'frame') return `你借力打力，把矛头引向了另一个人。对方倒了霉，你暂时安全，也多了一层仇。后宫里这种事，不会被彻底忘掉。\n\n第五年很快就到了。`;
+      return `风暴过去了。\n\n第五年很快就到了。`;
+    },
+    effect: (s) => { s.year = 5; s.age = 20; },
+    choices: () => [{ text: '继续', next: 'year5' }]
+  },
   year5: {
     text: (s) => {
       let t = `第五年。你在宫里已经待了五个年头。\n\n`;
@@ -445,67 +467,79 @@ const EVENTS = {
       t += `这一年有人向你抛出橄榄枝——一位主子想把你要到自己宫里。`;
       return t;
     },
-    choices: (s) => [
-      { text: '接受，去更有权势的地方', next: 'y5_accept' },
-      { text: '婉拒，继续留在原处', next: 'y5_refuse' },
-      { text: '趁机谈点自己的条件（需要银两）', next: 'y5_negotiate', cond: () => (s.attrs.气场 >= 4 || s.attrs.心计 >= 5) && s.gold >= 20, effect: (st) => { st.attrs.气场 = Math.min(10, st.attrs.气场 + 1); st.gold -= 15; } }
-    ]
+    choices: (s) => {
+      const opts = [
+        { text: '接受，去更有权势的地方', next: 'y5_result', effect: (st) => { st.flags.y5 = 'accept'; } },
+        { text: '婉拒，继续留在原处', next: 'y5_result', effect: (st) => { st.flags.y5 = 'refuse'; st.flags.independent = true; } }
+      ];
+      if ((s.attrs.气场 >= 4 || s.attrs.心计 >= 5) && s.gold >= 20) {
+        opts.push({ text: '趁机谈点自己的条件（需要银两）', next: 'y5_result', effect: (st) => { st.attrs.气场 = Math.min(10, st.attrs.气场 + 1); st.gold -= 15; st.flags.y5 = 'negotiate'; st.flags.negotiated = true; } });
+      }
+      return opts;
+    }
   },
-  y5_accept: {
-    text: () => `你去了新的宫。环境好了，规矩也更严。你开始接触到真正的「局」。`,
+  y5_result: {
+    text: (s) => {
+      if (s.flags.y5 === 'accept') return `你去了新的宫。环境好了，规矩也更严。你开始接触到真正的「局」。\n\n时间很快到了入宫第八到第十二年。`;
+      if (s.flags.y5 === 'refuse') return `你选择留下。有人说你傻，有人说你有自己的主意。至少暂时避开了更复杂的旋涡。\n\n时间很快到了入宫第八到第十二年。`;
+      if (s.flags.y5 === 'negotiate') return `你谈了条件，也花了点银子铺路。对方有些意外，最终同意了部分。你得到更好的住处和一点自主权。\n\n时间很快到了入宫第八到第十二年。`;
+      return `日子继续往前。\n\n时间很快到了入宫第八到第十二年。`;
+    },
     effect: (s) => {
-      if (s.rank === '答应') s.rank = '常在';
-      else if (s.rank === '宫女' || s.rank === '杂役宫女') s.rank = '答应';
-      s.favor += 6; s.relations.empress += 7;
+      if (s.flags.y5 === 'accept') {
+        if (s.rank === '答应') s.rank = '常在';
+        else if (s.rank === '宫女' || s.rank === '杂役宫女') s.rank = '答应';
+        s.favor += 6; s.relations.empress += 7;
+      }
+      if (s.flags.y5 === 'negotiate') { s.gold += 10; s.favor += 4; s.relations.empress += 5; }
+      s.year = 9; s.age = 24; s.phase = 'mid';
     },
     choices: () => [{ text: '进入中期', next: 'mid_start' }]
   },
-  y5_refuse: { text: () => `你选择留下。有人说你傻，有人说你有自己的主意。至少暂时避开了更复杂的旋涡。`, effect: (s) => { s.flags.independent = true; }, choices: () => [{ text: '进入中期', next: 'mid_start' }] },
-  y5_negotiate: { text: () => `你谈了条件，也花了点银子铺路。对方有些意外，最终同意了部分。你得到更好的住处和一点自主权。`, effect: (s) => { s.gold += 10; s.favor += 4; s.relations.empress += 5; s.flags.negotiated = true; }, choices: () => [{ text: '进入中期', next: 'mid_start' }] },
   mid_start: {
-    text: () => `时间到了入宫第八到第十二年。\n\n你已经不再是新人。位份、人脉、敌人，都开始清楚起来。这一阶段，你得想清楚自己到底要什么。`,
-    effect: (s) => { s.year = 9; s.age = 24; s.phase = 'mid'; },
-    choices: (s) => [
-      { text: '全力往上爬，争位份和恩宠', next: 'mid_ambition', effect: (st) => { st.attrs.气场 = Math.min(10, st.attrs.气场 + 1); st.attrs.胆识 = Math.min(10, st.attrs.胆识 + 1); } },
-      { text: '稳住现有的，多攒点银子和退路', next: 'mid_safe' },
-      { text: '把重心放在某段感情上', next: 'mid_love' },
-      { text: '开始暗中布局，为更远的目标做准备', next: 'mid_plot', cond: () => s.attrs.心计 >= 5, effect: (st) => { st.attrs.心计 = Math.min(10, st.attrs.心计 + 1); } }
-    ]
+    text: () => `你已经不再是新人。位份、人脉、敌人，都开始清楚起来。\n\n这一阶段，你得想清楚自己到底要什么。`,
+    choices: (s) => {
+      const opts = [
+        { text: '全力往上爬，争位份和恩宠', next: 'mid_result', effect: (st) => { st.attrs.气场 = Math.min(10, st.attrs.气场 + 1); st.attrs.胆识 = Math.min(10, st.attrs.胆识 + 1); st.flags.mid = 'ambition'; st.flags.ambitious = true; } },
+        { text: '稳住现有的，多攒点银子和退路', next: 'mid_result', effect: (st) => { st.flags.mid = 'safe'; st.flags.safe = true; } },
+        { text: '把重心放在某段感情上', next: 'mid_result', effect: (st) => { st.flags.mid = 'love'; st.flags.loveFocus = true; } }
+      ];
+      if (s.attrs.心计 >= 5) opts.push({ text: '开始暗中布局，为更远的目标做准备', next: 'mid_result', effect: (st) => { st.attrs.心计 = Math.min(10, st.attrs.心计 + 1); st.flags.mid = 'plot'; st.flags.plotter = true; } });
+      return opts;
+    }
   },
-  mid_ambition: {
-    text: () => `你选择往上走。每次机会都尽量抓，每次风险也尽量算。有人因此忌惮你，也有人愿意跟你站在一起。恩宠和位份在波动里往上走。`,
+  mid_result: {
+    text: (s) => {
+      if (s.flags.mid === 'ambition') return `你选择往上走。每次机会都尽量抓，每次风险也尽量算。有人因此忌惮你，也有人愿意跟你站在一起。恩宠和位份在波动里往上走。\n\n时间到了入宫第十五到第二十五年。`;
+      if (s.flags.mid === 'safe') return `你选择稳住。不争第一，也不做最后。银子一点点攒着，人脉维持在「用得上」的程度。有人笑你没追求，你当听不见。\n\n时间到了入宫第十五到第二十五年。`;
+      if (s.flags.mid === 'love') return `你把心放在了某个人身上。或许是皇帝，或许是宫里另一个人，或许是一位女子。感情让你在某些时候更软，也更危险。\n\n时间到了入宫第十五到第二十五年。`;
+      if (s.flags.mid === 'plot') return `你开始布局。不是为了眼前的一点恩宠，而是为了更远的东西——真正的话语权，或者某天能离开时的筹码。每一步走得很慢，却很稳。\n\n时间到了入宫第十五到第二十五年。`;
+      return `日子继续。\n\n时间到了入宫第十五到第二十五年。`;
+    },
     effect: (s) => {
-      s.favor += 16 + Math.floor(s.attrs.美貌 / 2) + Math.floor(s.attrs.气场 / 2);
-      s.relations.emperor += 13;
-      if (['答应', '常在'].includes(s.rank)) s.rank = '贵人';
-      else if (s.rank === '贵人') s.rank = '嫔';
-      s.flags.ambitious = true; s.year = 16; s.age = 31;
+      if (s.flags.mid === 'ambition') {
+        s.favor += 16 + Math.floor(s.attrs.美貌 / 2) + Math.floor(s.attrs.气场 / 2);
+        s.relations.emperor += 13;
+        if (['答应', '常在'].includes(s.rank)) s.rank = '贵人';
+        else if (s.rank === '贵人') s.rank = '嫔';
+      }
+      if (s.flags.mid === 'safe') { s.gold += 90 + s.attrs.才学 * 6; s.favor = Math.max(6, s.favor); }
+      if (s.flags.mid === 'love') { s.relations.emperor += 9; s.relations.guard += 11; s.relations.sisterA += 7; }
+      if (s.flags.mid === 'plot') { s.gold += 55; s.relations.eunuch += 12; }
+      s.year = 16; s.age = 31; s.phase = 'late';
     },
     choices: () => [{ text: '走向后期', next: 'late_start' }]
   },
-  mid_safe: {
-    text: () => `你选择稳住。不争第一，也不做最后。银子一点点攒着，人脉维持在「用得上」的程度。有人笑你没追求，你当听不见。`,
-    effect: (s) => { s.gold += 90 + s.attrs.才学 * 6; s.favor = Math.max(6, s.favor); s.flags.safe = true; s.year = 16; s.age = 31; },
-    choices: () => [{ text: '走向后期', next: 'late_start' }]
-  },
-  mid_love: {
-    text: () => `你把心放在了某个人身上。或许是皇帝，或许是宫里另一个人，或许是一位女子。感情让你在某些时候更软，也更危险。`,
-    effect: (s) => { s.relations.emperor += 9; s.relations.guard += 11; s.relations.sisterA += 7; s.flags.loveFocus = true; s.year = 16; s.age = 31; },
-    choices: () => [{ text: '走向后期', next: 'late_start' }]
-  },
-  mid_plot: {
-    text: () => `你开始布局。不是为了眼前的一点恩宠，而是为了更远的东西——真正的话语权，或者某天能离开时的筹码。每一步走得很慢，却很稳。`,
-    effect: (s) => { s.gold += 55; s.flags.plotter = true; s.relations.eunuch += 12; s.year = 16; s.age = 31; },
-    choices: () => [{ text: '走向后期', next: 'late_start' }]
-  },
   late_start: {
-    text: () => `入宫第十五到第二十五年。\n\n你已经不再年轻。宫里的新人换了一茬又一茬，你却还在这里。有人离开了，有人死了，有人坐上了你曾经仰望的位置。现在是收束的时候。`,
-    effect: (s) => { s.year = 23; s.age = 38; s.phase = 'late'; },
-    choices: (s) => [
-      { text: '继续留在宫里，走到自己能走到的地方', next: 'end_check' },
-      { text: '开始为离开做准备（银两会很有用）', next: 'end_leave_prep', cond: () => s.gold >= 70 || s.flags.safe || s.flags.plotter },
-      { text: '把最后的力气用在保护某人或某事上', next: 'end_protect' }
-    ]
+    text: () => `你已经不再年轻。宫里的新人换了一茬又一茬，你却还在这里。有人离开了，有人死了，有人坐上了你曾经仰望的位置。\n\n现在是收束的时候。`,
+    choices: (s) => {
+      const opts = [
+        { text: '继续留在宫里，走到自己能走到的地方', next: 'end_check' },
+        { text: '把最后的力气用在保护某人或某事上', next: 'end_protect' }
+      ];
+      if (s.gold >= 70 || s.flags.safe || s.flags.plotter) opts.splice(1, 0, { text: '开始为离开做准备（银两会很有用）', next: 'end_leave_prep' });
+      return opts;
+    }
   },
   end_leave_prep: { text: () => `你开始收拾退路。银子、关系、可能的去处……每一步都要小心，不能让人看出你想走。`, effect: (s) => { s.flags.wantLeave = true; }, choices: () => [{ text: '最终', next: 'end_check' }] },
   end_protect: { text: () => `你把力气放在了「保护」上。或许是一个孩子，或许是一个还愿意真心待你的人。在这座宫里，能护住什么，本身就是一种结果。`, effect: (s) => { s.flags.protector = true; s.relations.sisterA += 11; }, choices: () => [{ text: '最终', next: 'end_check' }] },
@@ -541,7 +575,6 @@ function playEvent(id) {
   });
   if (area.children.length === 0) setTimeout(() => calculateEnding(), 1200);
 }
-
 function calculateEnding() {
   const s = state;
   let title = '', rank = s.rank, text = '', percent = 45;
@@ -559,7 +592,6 @@ function calculateEnding() {
   percent = Math.min(97, Math.max(8, percent));
   showEnding({ title, rank, text, percent });
 }
-
 function showEnding({ title, rank, text, percent }) {
   document.getElementById('ending-title').textContent = title;
   document.getElementById('ending-rank').textContent = `最终：${rank} · 活了 ${state.year} 年 · 超越 ${percent}% 的人`;
@@ -567,7 +599,6 @@ function showEnding({ title, rank, text, percent }) {
   document.getElementById('ending-stats').innerHTML = `出身：${state.identity.name}<br>美貌 ${state.attrs.美貌} · 心计 ${state.attrs.心计} · 才学 ${state.attrs.才学}<br>胆识 ${state.attrs.胆识} · 体质 ${state.attrs.体质} · 气场 ${state.attrs.气场}<br>恩宠 ${state.favor} · 银两 ${state.gold} · 健康 ${state.health}`;
   showScreen('ending-screen');
 }
-
 function saveGame() { localStorage.setItem('suki_save', JSON.stringify(state)); alert('已存档'); }
 function loadGame() {
   const raw = localStorage.getItem('suki_save');
@@ -579,7 +610,6 @@ function loadGame() {
   else if (state.phase === 'early') playEvent('year1');
   else playEvent('outside_start');
 }
-
 showScreen('title-screen');
 </script>
 </body>
